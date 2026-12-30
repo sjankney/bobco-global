@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers settings: serve the files in this folder as a static site.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "bobco-global",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}

@@ -9,13 +9,11 @@ A deadpan parody corporate website. It is a static site with no build step.
 
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
 
-## Hosting on Cloudflare Pages
+## Hosting on Cloudflare Workers
 
-- Framework preset: None
-- Build command: leave blank
-- Build output directory: `/`
+`wrangler.jsonc` tells Cloudflare to serve this folder as a static site. Leave the build command blank and use `npx wrangler deploy` as the deploy command.
 
-Everything in this repository is served publicly, so don't commit private files.
+`.assetsignore` lists the files that stay off the site. This repository is public, so don't commit private files.
 
 ## Settings in `index.html`
 
