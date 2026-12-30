@@ -285,7 +285,7 @@ footer img{width:150px}
 
   <div class="band mist" id="formBand"><div class="wrap">
     <h2>Leave a testimonial</h2>
-    <p>Your words join the permanent record and appear on this page for everyone, immediately. Negative feedback will be interpreted as enthusiasm.</p>
+    <p>Your words join the permanent record and appear on this page once the Office of the Founder has reviewed them. Negative feedback will be interpreted as enthusiasm.</p>
     <form class="tf" id="tForm" novalidate>
       <label>Your name<input id="fName" maxlength="60" autocomplete="name" required></label>
       <label>Title and company <span class="muted" style="font-weight:400">(optional, may be invented)</span><input id="fTitle" maxlength="80" placeholder="Chief Vision Officer, Somewhere Inc."></label>
@@ -294,7 +294,7 @@ footer img{width:150px}
       <div class="row" style="align-items:center;justify-content:space-between"><button class="btn dark" type="submit" id="fSend">Submit testimonial</button><span class="cnt" id="fCnt">0 / 280</span></div>
       <p class="small" id="fMsg" role="status" style="margin:0;min-height:1.5em"></p>
     </form>
-    <p class="small muted" style="margin-top:16px">Posted testimonials are public, with the name you type. All companies and people above are fictional. The site owner may remove any post.</p>
+    <p class="small muted" style="margin-top:16px">Approved testimonials are public, with the name you type. All companies and people above are fictional. The site owner may remove any post.</p>
   </div></div>
 </section>
 
@@ -588,7 +588,7 @@ const stars=r=>'★'.repeat(5)+(r>5?' <span class="newb">+1</span>':'');
 let community=[],local=[],fi=0,pinned=null,db=null;
 const SHEET_URL=''; /* hosted copy: paste the Google Apps Script web app URL here to save testimonials to the sheet */
 const clean=v=>({n:String(v.n).slice(0,60),t:String(v.t||'').slice(0,80),q:String(v.q).slice(0,280),r:Math.max(1,Math.min(5,+v.r||5)),ts:+v.ts||0});
-async function sheetLoad(){try{const j=await (await fetch(SHEET_URL)).json();if(!j.ok)return;community=(j.items||[]).filter(v=>v&&typeof v.q==='string'&&typeof v.n==='string').map(clean);local=local.filter(l=>!community.some(c=>c.ts===l.ts&&c.q===l.q));render()}catch(e){}}
+async function sheetLoad(){try{const j=await (await fetch(SHEET_URL)).json();if(!j.ok)return;community=(j.items||[]).filter(v=>v&&typeof v.q==='string'&&typeof v.n==='string').map(clean);local=local.filter(l=>!community.some(c=>c.n===l.n&&c.q===l.q));render()}catch(e){}}
 const all=()=>[...[...community,...local].sort((a,b)=>b.ts-a.ts).map(x=>({...x,live:1})),...SEED.map(([n,t,q,r])=>({n,t,q,r}))];
 function card(x){const note=x.live&&x.r<5?`<p class="note">Submitted as ${x.r} star${x.r>1?'s':''}. Rounded up per policy.</p>`:'';
  return `<article class="tcard${x.live?' fresh':''}"><div class="stars">${stars(x.r)}${x.live?'<span class="newb">New</span>':''}</div><p>“${esc(x.q)}”</p>${note}<div class="who"><b>${esc(x.n)}</b>${esc(x.t||'Valued stakeholder')}</div></article>`}
@@ -605,12 +605,15 @@ $('toForm').addEventListener('click',()=>{$('formBand').scrollIntoView({behavior
 $('tForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('fName').value.trim(),q=$('fText').value.trim(),t=$('fTitle').value.trim();
  if(!n||!q){$('fMsg').textContent='Please add your name and a few words of praise.';return}
  const x={n:n.slice(0,60),t:t.slice(0,80),q:q.slice(0,280),r:rating,ts:Date.now()};$('fSend').disabled=true;$('fMsg').textContent='Submitting to the permanent record…';
- let shared=false;if(SHEET_URL){try{const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(x)});shared=!!(await r.json()).ok}catch(err){}if(shared)community.push(x)}else if(db){try{await db.doc('tst/'+x.ts.toString(36)+Math.random().toString(36).slice(2,8)).set(x);shared=true}catch(err){}}
+ let shared=false;if(SHEET_URL){try{const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(x)});shared=!!(await r.json()).ok}catch(err){}
+  if(!shared){$('fSend').disabled=false;$('fMsg').textContent='The permanent record is temporarily unavailable. Your words are still in the form, so please try again in a few minutes.';return}
+  local.push(x)}else if(db){try{await db.doc('tst/'+x.ts.toString(36)+Math.random().toString(36).slice(2,8)).set(x);shared=true}catch(err){}}
  if(!shared)local.push(x);
  pinned={...x,live:1};render();feat();$('tForm').reset();rating=5;paint();$('fCnt').textContent='0 / 280';$('fSend').disabled=false;
+ if(SHEET_URL){$('fMsg').textContent='Thank you. Your testimonial has been received and will appear for everyone once the Office of the Founder approves it. Until then, only you can see it, and only until you leave this page.';return}
  $('fMsg').textContent=shared?'Thank you. Your testimonial is now part of the permanent record, for everyone.':'Thank you. It shows on this device; adding it for everyone needs the site\'s testimonial sheet to be connected.';
  $('tGrid').scrollIntoView({behavior:'smooth',block:'start'})});
-(async()=>{if(SHEET_URL){sheetLoad();setInterval(sheetLoad,60000);return}try{db=await window.claude?.use?.('db')}catch(e){db=null}if(!db)return;
+(async()=>{if(SHEET_URL){sheetLoad();setInterval(sheetLoad,300000);return}try{db=await window.claude?.use?.('db')}catch(e){db=null}if(!db)return;
  const tm=setTimeout(()=>{$('tStatus').textContent='Every word verified by the Office of the Founder, in spirit.'},10000);
  try{db.collection('tst').onSnapshot(s=>{clearTimeout(tm);community=s.docs.map(d=>d.data()).filter(v=>v&&typeof v.q==='string'&&typeof v.n==='string').map(v=>({n:String(v.n).slice(0,60),t:String(v.t||'').slice(0,80),q:String(v.q).slice(0,280),r:Math.max(1,Math.min(5,+v.r||5)),ts:+v.ts||0}));
   local=local.filter(l=>!community.some(c=>c.ts===l.ts&&c.q===l.q));render()},()=>clearTimeout(tm))}catch(e){}})();
