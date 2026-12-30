@@ -586,7 +586,7 @@ const MK=['<circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stro
 $('logos').innerHTML=CO.map(([a,b,m,f])=>`<div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true">${MK[m]}</svg><div style="font-family:${f};${f==='Georgia,serif'?'font-style:italic;':''}${f==='IBM Plex Sans'?'font-weight:600;':''}font-size:16px">${a}${b?`<br><span style="font-size:12px;opacity:.8">${b}</span>`:''}</div></div>`).join('');
 const stars=r=>'★'.repeat(5)+(r>5?' <span class="newb">+1</span>':'');
 let community=[],local=[],fi=0,pinned=null,db=null;
-const SHEET_URL='https://script.google.com/macros/s/AKfycbzrdxfdaN1J804boDJlumNGlaIwzgAMLDSouFFXaFdrCIEQq20401RGeIef8SCIbOOy/exec'; /* Google Apps Script web app: saves testimonials for approval, returns approved ones */
+const SHEET_URL='https://script.google.com/macros/s/AKfycby0WnBzFjO8No7uBqxghR_bcGufifIA1sGFfsRM5ggomFnzCvLH6rCun56CxxUDiTS9Ng/exec'; /* Google Apps Script web app: saves testimonials for approval, returns approved ones */
 const clean=v=>({n:String(v.n).slice(0,60),t:String(v.t||'').slice(0,80),q:String(v.q).slice(0,280),r:Math.max(1,Math.min(5,+v.r||5)),ts:+v.ts||0});
 async function sheetLoad(){try{const j=await (await fetch(SHEET_URL)).json();if(!j.ok)return;community=(j.items||[]).filter(v=>v&&typeof v.q==='string'&&typeof v.n==='string').map(clean);local=local.filter(l=>!community.some(c=>c.n===l.n&&c.q===l.q));render()}catch(e){}}
 const all=()=>[...[...community,...local].sort((a,b)=>b.ts-a.ts).map(x=>({...x,live:1})),...SEED.map(([n,t,q,r])=>({n,t,q,r}))];
