@@ -70,7 +70,7 @@ th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;whit
 th{font-size:13px;color:var(--soft);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.lead td{background:color-mix(in srgb,var(--slate) 16%,transparent)}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
-.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px}
+[hidden]{display:none!important}.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px}
 .bar i{display:block;height:18px;border-radius:4px;background:var(--navy)}.bar:first-child i{background:var(--acc)}
 .bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .video{display:block;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#4d6496,#1F2A44);color:#fff;text-decoration:none}
@@ -366,27 +366,24 @@ footer img{width:150px}
       <h1>BobCo Global Beef Jerky F1 Fantasy League</h1>
       <p class="lede">The greatest fantasy motorsport organization ever assembled. Sponsored by a global entity with interests in beef jerky. Run on GridRival. Contested with honour. Rewarded with 3D-printed medals.</p>
     </div>
-    <div class="kpis" style="color:var(--ink)">
-      <div><strong>T.W.</strong>reigning champion, 2026</div>
-      <div><strong>6</strong>seasons on record, since 2021</div>
-      <div><strong>93</strong>races tracked</div>
-      <div><strong>14</strong>different race winners</div>
-    </div>
+    <div class="kpis" id="kpis" style="color:var(--ink)"></div>
   </div></div>
 
   <div class="band"><div class="wrap">
-    <div class="row" style="justify-content:space-between;align-items:baseline"><h2>2026 season</h2><span class="tag">Certified</span></div>
-    <p class="muted">23 races. 10 different race winners. One champion, confirmed by the League Office after extensive review of the GridRival screen.</p>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h2 id="seasonH"></h2><span class="tag" id="seasonTag"></span></div>
+    <p class="muted" id="seasonP"></p>
     <div class="podium" id="podium"></div>
-    <h3 style="margin-top:36px">Race wins, 2026</h3>
-    <div class="bars" id="bars26"></div>
+    <h3 style="margin-top:36px" id="winsH"></h3>
+    <div class="bars" id="bars"></div>
+    <div class="scroll"><table id="live" hidden></table></div>
+    <p class="small muted" id="leagueLive" style="margin:16px 0 0"></p>
   </div></div>
 
   <div class="band mist"><div class="wrap">
     <h2>All-time standings</h2>
     <p class="muted">Every owner on record, ranked by race wins. Select a column heading to re-rank the board, which is the closest thing BobCo Global offers to accountability.</p>
     <div class="scroll" style="margin-top:10px"><table id="allTime" class="sortable"></table></div>
-    <p class="small muted" style="margin-top:10px">Average finish counts seasons with full standings only, 2023 to 2026. The best average finish record needs 2 or more of them. Race data covers 2023 to 2026.</p>
+    <p class="small muted" style="margin-top:10px" id="allNote"></p>
   </div></div>
 
   <div class="band"><div class="wrap">
@@ -394,10 +391,7 @@ footer img{width:150px}
     <div class="scroll" style="margin-top:10px"><table class="stack" id="seasons"></table></div>
     <h3 style="margin-top:36px">Race wins by season</h3>
     <div class="scroll"><table id="heat" class="heat"></table></div>
-    <details style="margin-top:20px"><summary>Full final standings, 2026</summary><ol class="fullList" id="full2026"></ol></details>
-    <details><summary>Full final standings, 2025</summary><ol class="fullList" id="full2025"></ol></details>
-    <details><summary>Full final standings, 2024</summary><ol class="fullList" id="full2024"></ol></details>
-    <details><summary>Full final standings, 2023</summary><ol class="fullList" id="full2023"></ol></details>
+    <div id="fulls" style="margin-top:20px"></div>
   </div></div>
 
   <div class="band mist"><div class="wrap">
@@ -408,7 +402,7 @@ footer img{width:150px}
 
   <div class="band"><div class="wrap">
     <h2>Grand Prix stats</h2>
-    <p class="muted">25 Grands Prix on record. Seven have been won twice by the same owner, which the League Office describes as a pattern.</p>
+    <p class="muted" id="gpNote"></p>
     <div class="scroll" style="margin-top:10px"><table class="stack" id="gps"></table></div>
   </div></div>
 
@@ -433,9 +427,7 @@ footer img{width:150px}
   <div class="band mist"><div class="wrap two" style="align-items:start">
     <div>
       <h2>Hall of Champions</h2>
-      <table class="stack"><thead><tr><th>Season</th><th>Champion</th><th>Notes</th></tr></thead><tbody>
-        <tr class=""><td>2021</td><td><b>T.W.</b></td><td>Inaugural season, champion only on record</td></tr><tr class=""><td>2022</td><td><b>S.A.</b></td><td>Champion only on record</td></tr><tr class=""><td>2023</td><td><b>E.M.</b></td><td>Full standings on record</td></tr><tr class=""><td>2024</td><td><b>P.A.</b></td><td>Full standings on record</td></tr><tr class=""><td>2025</td><td><b>S.A.</b></td><td>Trophy handed over, medals printed</td></tr><tr class="lead"><td>2026</td><td><b>T.W.</b></td><td>Reigning champion</td></tr>
-      </tbody></table>
+      <table class="stack" id="hall"></table>
     </div>
     <div>
       <h2>Official communiqués</h2>
@@ -446,7 +438,7 @@ footer img{width:150px}
       </tbody></table>
     </div>
   </div></div>
-  <div class="band" style="padding-block:20px"><div class="wrap"><p class="small muted" style="margin:0">Owners appear by initials, at the request of the League Office. Figures from League Office records, 2021 to 2026.</p></div></div>
+  <div class="band" style="padding-block:20px"><div class="wrap"><p class="small muted" style="margin:0" id="figNote"></p></div></div>
 </section>
 
 <section data-view="products">
@@ -530,6 +522,7 @@ footer img{width:150px}
 <script>
 {
 const EMBED=true; // true = real YouTube players (for hosting outside Claude)
+const SHEET_URL='https://script.google.com/macros/s/AKfycby0WnBzFjO8No7uBqxghR_bcGufifIA1sGFfsRM5ggomFnzCvLH6rCun56CxxUDiTS9Ng/exec'; /* Google Apps Script web app: saves testimonials for approval, returns approved ones and the league results */
 const VIDEOS={vTrophy:['WNJQRErjJW4','Watch the trophy'],vMedals:['glhkCkPA20I','Watch the medals']};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -541,30 +534,116 @@ for(const [el,[id,label]] of Object.entries(VIDEOS)){
     :`<a class="video" href="https://youtu.be/${id}" target="_blank" rel="noopener"><img src="globe.png" alt=""><span class="play"><b></b>${label}</span></a>`;
 }
 
-/* league */
-const L={"own": [["E.M.", "12", "13%", "1", "1", "1", "4.3", "4", "11", "8", "3"], ["S.A.", "11", "12%", "2", "3", "1", "5.3", "5", "10", "4", "2"], ["T.W.", "11", "12%", "2", "3", "1", "3.5", "5", "11", "4", "1"], ["S.P.", "10", "11%", "0", "0", "4", "7.0", "3", "9", "6", "2"], ["E.B.", "9", "10%", "0", "1", "3", "7.0", "4", "6", "3", "1"], ["S.C.", "8", "9%", "0", "3", "2", "4.5", "4", "7", "3", "2"], ["P.A.", "6", "6%", "1", "1", "1", "7.3", "4", "6", "6", "1"], ["B.M.", "6", "6%", "0", "0", "4", "6.8", "4", "6", "3", "1"], ["A.O.", "5", "5%", "0", "0", "8", "8.0", "2", "5", "3", "1"], ["M.G.", "5", "5%", "0", "0", "5", "7.3", "4", "5", "3", "1"], ["B.S.", "3", "3%", "0", "1", "3", "3.0", "1", "3", "3", "1"], ["M.A.", "3", "3%", "0", "1", "2", "4.8", "4", "3", "3", "2"], ["B.C.", "2", "2%", "0", "0", "13", "13.3", "3", "2", "2", "1"], ["C.T.", "2", "2%", "0", "0", "12", "12.5", "2", "2", "1", "1"], ["J.O.", "0", "0%", "0", "0", "11", "11.5", "4", "0", "0", "0"]], "seasons": [["2021", 0, "T.W.", "", "", "", "", ""], ["2022", 0, "S.A.", "", "", "", "", ""], ["2023", 22, "E.M.", "S.A.", "S.C.", "E.M.", 8, 7], ["2024", 24, "P.A.", "M.A.", "E.B.", "P.A.", 6, 10], ["2025", 24, "S.A.", "T.W.", "S.C.", "S.P.", 6, 9], ["2026", 23, "T.W.", "S.C.", "B.S.", "S.P.", 4, 10]], "champWins": {"2023": 8, "2024": 6, "2025": 4, "2026": 3}, "wbs": [["E.M.", 8, 1, 2, 1], ["S.A.", 4, 2, 4, 1], ["T.W.", 3, 1, 4, 3], ["S.P.", 0, 0, 6, 4], ["E.B.", 1, 3, 2, 3], ["S.C.", 2, 1, 2, 3], ["P.A.", 0, 6, 0, 0], ["B.M.", 0, 2, 1, 3], ["A.O.", 3, 2, 0, 0], ["M.G.", 1, 3, 0, 1], ["B.S.", 0, 0, 0, 3], ["M.A.", 0, 3, 0, 0], ["B.C.", 0, 0, 2, 0], ["C.T.", 0, 0, 1, 1], ["J.O.", 0, 0, 0, 0]], "full": {"2023": ["E.M.", "S.A.", "S.C.", "B.M.", "T.W.", "M.G.", "M.A.", "A.O.", "P.A.", "E.B.", "J.O."], "2025": ["S.A.", "T.W.", "S.C.", "M.A.", "E.M.", "S.P.", "E.B.", "M.G.", "B.M.", "P.A.", "J.O.", "C.T.", "B.C."], "2026": ["T.W.", "S.C.", "B.S.", "S.P.", "B.M.", "M.A.", "E.M.", "E.B.", "P.A.", "M.G.", "S.A.", "J.O.", "C.T.", "B.C."], "2024": ["P.A.", "M.A.", "E.B.", "E.M.", "M.G.", "T.W.", "S.A.", "A.O.", "B.M.", "S.C.", "S.P.", "J.O.", "B.C."]}, "gp": [["Abu Dhabi Grand Prix", "4", "4", "", "B.M.", "12/6/2026"], ["Australian Grand Prix", "4", "4", "", "E.M.", "3/8/2026"], ["Austrian Grand Prix", "4", "4", "", "M.G.", "6/28/2026"], ["Azerbaijan Grand Prix", "4", "3", "E.B. (2)", "E.B.", "9/26/2026"], ["Bahrain Grand Prix", "4", "4", "", "C.T.", "10/4/2026"], ["Barcelona Grand Prix", "1", "1", "", "S.A.", "6/14/2026"], ["Belgian Grand Prix", "4", "4", "", "T.W.", "7/19/2026"], ["British Grand Prix", "4", "3", "E.B. (2)", "E.B.", "7/5/2026"], ["Canadian Grand Prix", "4", "3", "E.M. (2)", "B.M.", "5/24/2026"], ["Chinese Grand Prix", "3", "3", "", "B.M.", "3/15/2026"], ["Dutch Grand Prix", "4", "4", "", "S.P.", "8/23/2026"], ["Emilia Romagna Grand Prix", "2", "2", "", "E.M.", "5/18/2025"], ["Hungarian Grand Prix", "4", "4", "", "S.P.", "7/26/2026"], ["Italian Grand Prix", "4", "4", "", "B.S.", "9/6/2026"], ["Japanese Grand Prix", "4", "4", "", "E.B.", "3/29/2026"], ["Las Vegas Grand Prix", "4", "4", "", "S.C.", "11/21/2026"], ["Mexico City Grand Prix", "4", "3", "S.P. (2)", "S.P.", "11/1/2026"], ["Miami Grand Prix", "4", "3", "S.A. (2)", "B.S.", "5/3/2026"], ["Monaco Grand Prix", "4", "4", "", "T.W.", "6/7/2026"], ["Qatar Grand Prix", "4", "3", "E.B. (2)", "S.C.", "11/29/2026"], ["São Paulo Grand Prix", "4", "4", "", "S.P.", "11/8/2026"], ["Saudi Arabian Grand Prix", "3", "3", "", "S.P.", "4/20/2025"], ["Singapore Grand Prix", "4", "3", "S.C. (2)", "S.C.", "10/11/2026"], ["Spanish Grand Prix", "4", "4", "", "T.W.", "9/13/2026"], ["United States Grand Prix", "4", "4", "", "B.S.", "10/25/2026"]], "rec": [["Most championships", "S.A., T.W.", "2"], ["Most season podiums", "S.A., T.W., S.C.", "3"], ["Most race wins, all time", "E.M.", "12"], ["Most race wins in one season", "E.M.", "8"], ["Longest win streak", "E.M.", "3 races"], ["Most different Grands Prix won", "E.M., T.W.", "11"], ["Best average finish, 2 or more seasons", "T.W.", "3.5"], ["Most seasons on record", "S.A., T.W.", "5"], ["Longest current dry spell", "M.A.", "60 races"], ["Fewest race wins, among winners", "B.C., C.T.", "2"], ["Yet to win a race", "J.O.", "Pending"]], "podium": [["1st", "T.W."], ["2nd", "S.C."], ["3rd", "B.S."]]};
-$('podium').innerHTML=L.podium.map(([p,n],i)=>`<div class="card p${i+1}"><p class="pl">${p} place</p><div class="nm">${esc(n)}</div><p class="small muted" style="margin:0">${i?'':'2026 Beef Jerky World Champion'}</p></div>`).join('');
-{const r=L.wbs.map(w=>[w[0],w[4]]).filter(w=>w[1]>0).sort((a,b)=>b[1]-a[1]),top=r[0][1];
-$('bars26').innerHTML=r.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><i style="width:${v/top*100}%"></i><span>${v}</span></div>`).join('');}
+/* league: every table below is worked out from race winners and final standings.
+   FILED is the copy built into the page. The live copy comes from the tracker sheet and replaces it. */
+const FILED_ON='December 30, 2026';
+const FILED={"owners":["B.M.","B.S.","B.C.","C.T.","E.M.","E.B.","M.G.","S.C.","S.A.","S.P.","T.W.","M.A.","P.A.","J.O.","A.O."],"races":[["2023-03-05","Bahrain Grand Prix","E.M."],["2023-03-19","Saudi Arabian Grand Prix","T.W."],["2023-04-02","Australian Grand Prix","S.C."],["2023-04-30","Azerbaijan Grand Prix","E.M."],["2023-05-07","Miami Grand Prix","S.A."],["2023-05-28","Monaco Grand Prix","M.G."],["2023-06-04","Spanish Grand Prix","E.M."],["2023-06-18","Canadian Grand Prix","E.M."],["2023-07-02","Austrian Grand Prix","E.M."],["2023-07-09","British Grand Prix","A.O."],["2023-07-23","Hungarian Grand Prix","E.M."],["2023-07-30","Belgian Grand Prix","S.A."],["2023-08-27","Dutch Grand Prix","S.A."],["2023-09-03","Italian Grand Prix","E.M."],["2023-09-17","Singapore Grand Prix","S.C."],["2023-09-24","Japanese Grand Prix","T.W."],["2023-10-08","Qatar Grand Prix","E.B."],["2023-10-22","United States Grand Prix","A.O."],["2023-10-29","Mexico City Grand Prix","T.W."],["2023-11-05","São Paulo Grand Prix","E.M."],["2023-11-18","Las Vegas Grand Prix","A.O."],["2023-11-26","Abu Dhabi Grand Prix","S.A."],["2024-03-02","Bahrain Grand Prix","T.W."],["2024-03-09","Saudi Arabian Grand Prix","E.B."],["2024-03-24","Australian Grand Prix","P.A."],["2024-04-07","Japanese Grand Prix","S.A."],["2024-04-21","Chinese Grand Prix","M.G."],["2024-05-05","Miami Grand Prix","S.A."],["2024-05-19","Emilia Romagna Grand Prix","M.A."],["2024-05-26","Monaco Grand Prix","M.A."],["2024-06-09","Canadian Grand Prix","M.G."],["2024-06-23","Spanish Grand Prix","A.O."],["2024-06-30","Austrian Grand Prix","M.A."],["2024-07-07","British Grand Prix","E.B."],["2024-07-21","Hungarian Grand Prix","P.A."],["2024-07-28","Belgian Grand Prix","A.O."],["2024-08-25","Dutch Grand Prix","P.A."],["2024-09-01","Italian Grand Prix","M.G."],["2024-09-15","Azerbaijan Grand Prix","E.B."],["2024-09-22","Singapore Grand Prix","E.M."],["2024-10-20","United States Grand Prix","S.C."],["2024-10-27","Mexico City Grand Prix","P.A."],["2024-11-03","São Paulo Grand Prix","B.M."],["2024-11-23","Las Vegas Grand Prix","P.A."],["2024-12-01","Qatar Grand Prix","B.M."],["2024-12-08","Abu Dhabi Grand Prix","P.A."],["2025-03-15","Australian Grand Prix","E.B."],["2025-03-23","Chinese Grand Prix","T.W."],["2025-04-06","Japanese Grand Prix","S.P."],["2025-04-13","Bahrain Grand Prix","S.A."],["2025-04-20","Saudi Arabian Grand Prix","S.P."],["2025-05-04","Miami Grand Prix","T.W."],["2025-05-18","Emilia Romagna Grand Prix","E.M."],["2025-05-25","Monaco Grand Prix","C.T."],["2025-06-01","Spanish Grand Prix","S.C."],["2025-06-15","Canadian Grand Prix","E.M."],["2025-06-29","Austrian Grand Prix","T.W."],["2025-07-06","British Grand Prix","S.A."],["2025-07-27","Belgian Grand Prix","S.P."],["2025-08-03","Hungarian Grand Prix","S.C."],["2025-08-31","Dutch Grand Prix","B.C."],["2025-09-07","Italian Grand Prix","B.M."],["2025-09-21","Azerbaijan Grand Prix","S.A."],["2025-10-05","Singapore Grand Prix","S.A."],["2025-10-19","United States Grand Prix","T.W."],["2025-10-26","Mexico City Grand Prix","S.P."],["2025-11-09","São Paulo Grand Prix","B.C."],["2025-11-22","Las Vegas Grand Prix","S.P."],["2025-11-30","Qatar Grand Prix","E.B."],["2025-12-07","Abu Dhabi Grand Prix","S.P."],["2026-03-08","Australian Grand Prix","E.M."],["2026-03-15","Chinese Grand Prix","B.M."],["2026-03-29","Japanese Grand Prix","E.B."],["2026-05-03","Miami Grand Prix","B.S."],["2026-05-24","Canadian Grand Prix","B.M."],["2026-06-07","Monaco Grand Prix","T.W."],["2026-06-14","Barcelona Grand Prix","S.A."],["2026-06-28","Austrian Grand Prix","M.G."],["2026-07-05","British Grand Prix","E.B."],["2026-07-19","Belgian Grand Prix","T.W."],["2026-07-26","Hungarian Grand Prix","S.P."],["2026-08-23","Dutch Grand Prix","S.P."],["2026-09-06","Italian Grand Prix","B.S."],["2026-09-13","Spanish Grand Prix","T.W."],["2026-09-26","Azerbaijan Grand Prix","E.B."],["2026-10-04","Bahrain Grand Prix","C.T."],["2026-10-11","Singapore Grand Prix","S.C."],["2026-10-25","United States Grand Prix","B.S."],["2026-11-01","Mexico City Grand Prix","S.P."],["2026-11-08","São Paulo Grand Prix","S.P."],["2026-11-21","Las Vegas Grand Prix","S.C."],["2026-11-29","Qatar Grand Prix","S.C."],["2026-12-06","Abu Dhabi Grand Prix","B.M."]],"results":[[2021,1,"T.W."],[2022,1,"S.A."],[2023,1,"E.M."],[2023,2,"S.A."],[2023,3,"S.C."],[2023,4,"B.M."],[2023,5,"T.W."],[2023,6,"M.G."],[2023,7,"M.A."],[2023,8,"A.O."],[2023,9,"P.A."],[2023,10,"E.B."],[2023,11,"J.O."],[2024,1,"P.A."],[2024,2,"M.A."],[2024,3,"E.B."],[2024,4,"E.M."],[2024,5,"M.G."],[2024,6,"T.W."],[2024,7,"S.A."],[2024,8,"A.O."],[2024,9,"B.M."],[2024,10,"S.C."],[2024,11,"S.P."],[2024,12,"J.O."],[2024,13,"B.C."],[2025,1,"S.A."],[2025,2,"T.W."],[2025,3,"S.C."],[2025,4,"M.A."],[2025,5,"E.M."],[2025,6,"S.P."],[2025,7,"E.B."],[2025,8,"M.G."],[2025,9,"B.M."],[2025,10,"P.A."],[2025,11,"J.O."],[2025,12,"C.T."],[2025,13,"B.C."],[2026,1,"T.W."],[2026,2,"S.C."],[2026,3,"B.S."],[2026,4,"S.P."],[2026,5,"B.M."],[2026,6,"M.A."],[2026,7,"E.M."],[2026,8,"E.B."],[2026,9,"P.A."],[2026,10,"M.G."],[2026,11,"S.A."],[2026,12,"J.O."],[2026,13,"C.T."],[2026,14,"B.C."]]};
+const HALL_NOTES={2021:'Inaugural season, champion only on record',2025:'Trophy handed over, medals printed'};
+const usDate=d=>{const [y,m,a]=d.split('-');return `${+m}/${+a}/${y}`};
+const longDate=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'});
+const tally=a=>a.reduce((m,k)=>m.set(k,(m.get(k)||0)+1),new Map());
+const words=n=>['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'][n]||n;
+const plural=(n,s)=>`${n} ${s}${n===1?'':'s'}`;
+function leagueStats(d){
+  const races=[...d.races].sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).map(([date,gp,who])=>({date,gp,who,y:+date.slice(0,4)}));
+  const streaks={};let run=0;
+  races.forEach((r,i)=>{const p=races[i-1];run=p&&p.y===r.y&&p.who===r.who?run+1:1;streaks[r.who]=Math.max(streaks[r.who]||0,run)});
+  const res=d.results.map(([y,place,who])=>({y,place,who}));
+  const years=[...new Set([...races,...res].map(x=>x.y))].sort();
+  const order=y=>res.filter(r=>r.y===y).sort((a,b)=>a.place-b.place);
+  const isFull=y=>order(y).length>3;
+  const placed=(y,p)=>res.filter(r=>r.y===y&&r.place===p).map(r=>r.who).join(', ');
+  const own=[...new Set([...d.owners,...races.map(r=>r.who),...res.map(r=>r.who)])].map(o=>{
+    const won=races.filter(r=>r.who===o),fin=res.filter(r=>r.who===o),avg=fin.filter(f=>isFull(f.y));
+    return {o,wins:won.length,titles:fin.filter(f=>f.place===1).length,pods:fin.filter(f=>f.place<=3).length,
+      best:fin.length?Math.min(...fin.map(f=>f.place)):'',avg:avg.length?avg.reduce((a,f)=>a+f.place,0)/avg.length:'',fullN:avg.length,
+      seasons:new Set([...won,...fin].map(x=>x.y)).size,gps:new Set(won.map(r=>r.gp)).size,
+      most:Math.max(0,...tally(won.map(r=>r.y)).values()),streak:streaks[o]||0,
+      dry:won.length?races.filter(r=>r.date>won[won.length-1].date).length:0}
+  }).sort((a,b)=>b.wins-a.wins||b.titles-a.titles||(a.o<b.o?-1:1));
+  const seasons=years.map(y=>{const rs=races.filter(r=>r.y===y),w=[...tally(rs.map(r=>r.who))],top=Math.max(0,...w.map(x=>x[1])),champ=placed(y,1);
+    return {y,races:rs.length,champ,p2:placed(y,2),p3:placed(y,3),top,topWho:w.filter(x=>x[1]===top).map(x=>x[0]).join(', '),winners:w.length,
+      champWins:champ&&rs.length?rs.filter(r=>r.who===champ).length:null}});
+  const gp=[...new Set(races.map(r=>r.gp))].sort((a,b)=>a.localeCompare(b,'en')).map(g=>{const rs=races.filter(r=>r.gp===g),w=[...tally(rs.map(r=>r.who))],top=Math.max(...w.map(x=>x[1])),last=rs[rs.length-1];
+    return {g,n:rs.length,winners:w.length,rep:top>1?w.filter(x=>x[1]===top).map(x=>x[0]).join(', ')+` (${top})`:'',last:last.who,date:usDate(last.date)}});
+  const lead=(k,list=own,f=Math.max)=>{const v=list.length?f(...list.map(o=>o[k])):0;return [list.filter(o=>o[k]===v).map(o=>o.o).join(', '),v]};
+  const won=own.filter(o=>o.wins),none=own.filter(o=>!o.wins),avg2=own.filter(o=>o.fullN>1);
+  const rec=[['Most championships',...lead('titles')],['Most season podiums',...lead('pods')],['Most race wins, all time',...lead('wins')],['Most race wins in one season',...lead('most')]];
+  {const [w,v]=lead('streak');rec.push(['Longest win streak',w,plural(v,'race')])}
+  rec.push(['Most different Grands Prix won',...lead('gps')]);
+  if(avg2.length){const [w,v]=lead('avg',avg2,Math.min);rec.push(['Best average finish, 2 or more seasons',w,v.toFixed(1)])}
+  rec.push(['Most seasons on record',...lead('seasons')]);
+  {const [w,v]=lead('dry',won);rec.push(['Longest current dry spell',w,plural(v,'race')])}
+  rec.push(['Fewest race wins, among winners',...lead('wins',won,Math.min)]);
+  if(none.length)rec.push(['Yet to win a race',none.map(o=>o.o).join(', '),'Pending']);
+  return {races,own,seasons,gp,rec,order,full:years.filter(isFull).reverse(),raceYears:[...new Set(races.map(r=>r.y))]};
+}
+let L;
 const COLS=[['Owner','s'],['Race wins','n'],['Share of wins','n'],['Titles','n'],['Podiums','n'],['Best finish','n'],['Avg finish','n'],['Seasons','n'],['Grands Prix won','n'],['Most wins in a season','n'],['Longest win streak','n']];
 let sortK=1,sortD=-1;
-function renderAll(){const r=[...L.own].sort((a,b)=>{const x=COLS[sortK][1]==='n'?parseFloat(a[sortK]):a[sortK],y=COLS[sortK][1]==='n'?parseFloat(b[sortK]):b[sortK];
-  const ex=x===''||Number.isNaN(x),ey=y===''||Number.isNaN(y);if(ex!==ey)return ex?1:-1;return (x>y?1:x<y?-1:0)*sortD||parseFloat(b[1])-parseFloat(a[1])});
+function renderAll(){const val=(o,k)=>COLS[k][1]==='n'?parseFloat(o[k]):o[k];
+  const r=L.own.map(o=>[o.o,o.wins,Math.round(o.wins/L.races.length*100)+'%',o.titles,o.pods,o.best,o.avg===''?'':o.avg.toFixed(1),o.seasons,o.gps,o.most,o.streak]).sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);
+  const ex=x===''||Number.isNaN(x),ey=y===''||Number.isNaN(y);if(ex!==ey)return ex?1:-1;return (x>y?1:x<y?-1:0)*sortD||b[1]-a[1]});
   $('allTime').innerHTML='<thead><tr><th class="n">#</th>'+COLS.map(([h,t],i)=>`<th class="${t==='n'?'n':''}" data-k="${i}" tabindex="0"${i===sortK?` aria-sort="${sortD<0?'descending':'ascending'}"`:''}>${h}</th>`).join('')+'</tr></thead><tbody>'+
   r.map((o,i)=>`<tr class="${i?'':'lead'}"><td class="n">${i+1}</td><td><b>${esc(o[0])}</b></td>${o.slice(1).map(v=>`<td class="n">${v===''?'—':esc(v)}</td>`).join('')}</tr>`).join('')+'</tbody>'}
-renderAll();
 const sortBy=k=>{k=+k;if(k===sortK)sortD*=-1;else{sortK=k;sortD=(k===5||k===6||k===0)?1:-1}renderAll()};
 $('allTime').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(th)sortBy(th.dataset.k)});
 $('allTime').addEventListener('keydown',e=>{const th=e.target.closest('th[data-k]');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sortBy(th.dataset.k)}});
-$('seasons').innerHTML='<thead><tr><th>Season</th><th class="n">Races</th><th>Champion</th><th>2nd</th><th>3rd</th><th>Most race wins</th><th class="n">Different winners</th><th class="n">Champion\'s race wins</th></tr></thead><tbody>'+
-  [...L.seasons].reverse().map(s=>`<tr><td><b>${s[0]}</b></td><td class="n">${s[1]||'—'}</td><td><b>${esc(s[2])}</b></td><td>${esc(s[3])||'—'}</td><td>${esc(s[4])||'—'}</td><td>${s[5]?esc(s[5])+' ('+s[6]+')':'—'}</td><td class="n">${s[7]||'—'}</td><td class="n">${L.champWins[s[0]]??'—'}</td></tr>`).join('')+'</tbody>';
-{const mx=Math.max(...L.wbs.flatMap(w=>w.slice(1)));
-$('heat').innerHTML='<thead><tr><th>Owner</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026</th><th class="n">Total</th></tr></thead><tbody>'+
-  L.wbs.map(w=>`<tr><td><b>${esc(w[0])}</b></td>${w.slice(1).map(v=>`<td class="h" style="background:color-mix(in srgb,#3A4D78 ${Math.round(v/mx*85)}%,transparent);color:${v/mx>.5?'#fff':'inherit'}">${v||''}</td>`).join('')}<td class="n"><b>${w.slice(1).reduce((a,b)=>a+b,0)}</b></td></tr>`).join('')+'</tbody>';}
-for(const y of ['2023','2024','2025','2026'])$('full'+y).innerHTML=L.full[y].map(n=>`<li>${esc(n)}</li>`).join('');
-$('records').innerHTML=L.rec.map(([h,who,v])=>`<div class="card rec"><p class="small muted" style="margin:0">${esc(h)}</p><div class="v">${esc(v)}</div><p style="margin:0">${esc(who)}</p></div>`).join('');
-$('gps').innerHTML='<thead><tr><th>Grand Prix</th><th class="n">Times raced</th><th class="n">Different winners</th><th>Won twice by</th><th>Last winner</th><th>Last raced</th></tr></thead><tbody>'+
-  L.gp.map(g=>`<tr><td><b>${esc(g[0])}</b></td><td class="n">${g[1]}</td><td class="n">${g[2]}</td><td>${esc(g[3])||'—'}</td><td>${esc(g[4])}</td><td>${esc(g[5])}</td></tr>`).join('')+'</tbody>';
+function renderSeason(){
+  const s=L.seasons[L.seasons.length-1],rs=L.races.filter(r=>r.y===s.y),wins=[...tally(rs.map(r=>r.who))].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1));
+  $('seasonH').textContent=`${s.y} season`;$('seasonTag').textContent=s.champ?'Certified':'In progress';
+  $('winsH').textContent=s.champ?`Race wins, ${s.y}`:`Current standings, ${s.y}`;
+  $('podium').hidden=!s.champ;$('bars').hidden=!s.champ;$('live').hidden=!!s.champ;
+  if(s.champ){
+    $('seasonP').textContent=`${plural(s.races,'race')}. ${plural(s.winners,'different race winner')}. One champion, confirmed by the League Office after extensive review of the GridRival screen.`;
+    $('podium').innerHTML=[['1st',s.champ],['2nd',s.p2],['3rd',s.p3]].map(([p,n],i)=>n?`<div class="card p${i+1}"><p class="pl">${p} place</p><div class="nm">${esc(n)}</div><p class="small muted" style="margin:0">${i?'':s.y+' Beef Jerky World Champion'}</p></div>`:'').join('');
+    $('bars').innerHTML=wins.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><i style="width:${v/wins[0][1]*100}%"></i><span>${v}</span></div>`).join('');
+    return}
+  const last=rs[rs.length-1];
+  $('seasonP').textContent=`${plural(s.races,'race')} completed. Most recently, ${last.who} won the ${last.gp} on ${longDate(last.date)}. The season remains ongoing, as does our commitment to it.`;
+  $('live').innerHTML='<thead><tr><th class="n">#</th><th>Owner</th><th class="n">Race wins</th><th>Latest win</th></tr></thead><tbody>'+
+    wins.map(([n,v])=>{const w=rs.filter(r=>r.who===n).pop(),pos=wins.findIndex(x=>x[1]===v)+1;return `<tr class="${pos===1?'lead':''}"><td class="n">${pos}</td><td><b>${esc(n)}</b></td><td class="n">${v}</td><td style="white-space:normal">${esc(w.gp)}, ${usDate(w.date)}</td></tr>`}).join('')+
+    '</tbody><tfoot><tr><td colspan="4" class="small muted" style="white-space:normal">Ranked by race wins. All other owners are at zero, which the League Office regards as potential.</td></tr></tfoot>';
+}
+function renderLeague(d){
+  L=leagueStats(d);
+  const first=L.seasons[0].y,now=L.seasons[L.seasons.length-1].y,ry=L.raceYears,crowned=L.seasons.filter(s=>s.champ),reign=crowned[crowned.length-1];
+  $('kpis').innerHTML=(reign?[[reign.champ,`reigning champion, ${reign.y}`]]:[]).concat([[L.seasons.length,`seasons on record, since ${first}`],[L.races.length,'races tracked'],[L.own.filter(o=>o.wins).length,'different race winners']]).map(([a,b])=>`<div><strong>${esc(a)}</strong>${esc(b)}</div>`).join('');
+  renderSeason();renderAll();
+  const fy=L.full;
+  $('allNote').textContent=`Average finish counts seasons with full standings only, ${fy[fy.length-1]} to ${fy[0]}. The best average finish record needs 2 or more of them. Race data covers ${ry[0]} to ${ry[ry.length-1]}.`;
+  $('figNote').textContent=`Owners appear by initials, at the request of the League Office. Figures from League Office records, ${first} to ${now}.`;
+  $('seasons').innerHTML='<thead><tr><th>Season</th><th class="n">Races</th><th>Champion</th><th>2nd</th><th>3rd</th><th>Most race wins</th><th class="n">Different winners</th><th class="n">Champion\'s race wins</th></tr></thead><tbody>'+
+    [...L.seasons].reverse().map(s=>`<tr><td><b>${s.y}</b></td><td class="n">${s.races||'—'}</td><td><b>${esc(s.champ)||'Pending'}</b></td><td>${esc(s.p2)||'—'}</td><td>${esc(s.p3)||'—'}</td><td>${s.top?esc(s.topWho)+' ('+s.top+')':'—'}</td><td class="n">${s.winners||'—'}</td><td class="n">${s.champWins??'—'}</td></tr>`).join('')+'</tbody>';
+  const by=L.own.map(o=>[o.o,...ry.map(y=>L.races.filter(r=>r.who===o.o&&r.y===y).length),o.wins]),mx=Math.max(1,...by.flatMap(w=>w.slice(1,-1)));
+  $('heat').innerHTML=`<thead><tr><th>Owner</th>${ry.map(y=>`<th class="n">${y}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>`+
+    by.map(w=>`<tr><td><b>${esc(w[0])}</b></td>${w.slice(1,-1).map(v=>`<td class="h" style="background:color-mix(in srgb,#3A4D78 ${Math.round(v/mx*85)}%,transparent);color:${v/mx>.5?'#fff':'inherit'}">${v||''}</td>`).join('')}<td class="n"><b>${w[w.length-1]}</b></td></tr>`).join('')+'</tbody>';
+  $('fulls').innerHTML=fy.map(y=>`<details><summary>Full final standings, ${y}</summary><ol class="fullList">${L.order(y).map(r=>`<li value="${r.place}">${esc(r.who)}</li>`).join('')}</ol></details>`).join('');
+  $('records').innerHTML=L.rec.map(([h,who,v])=>`<div class="card rec"><p class="small muted" style="margin:0">${esc(h)}</p><div class="v">${esc(v)}</div><p style="margin:0">${esc(who)}</p></div>`).join('');
+  const rep=L.gp.filter(g=>g.rep).length;
+  $('gpNote').textContent=`${plural(L.gp.length,'Grand Prix').replace('Prixs','Prix').replace(/^(?!1 )(\d+) Grand /,'$1 Grands ')} on record. ${words(rep)} ${rep===1?'has':'have'} been won more than once by the same owner, which the League Office describes as a pattern.`;
+  $('gps').innerHTML='<thead><tr><th>Grand Prix</th><th class="n">Times raced</th><th class="n">Different winners</th><th>Won more than once by</th><th>Last winner</th><th>Last raced</th></tr></thead><tbody>'+
+    L.gp.map(g=>`<tr><td><b>${esc(g.g)}</b></td><td class="n">${g.n}</td><td class="n">${g.winners}</td><td>${esc(g.rep)||'—'}</td><td>${esc(g.last)}</td><td>${g.date}</td></tr>`).join('')+'</tbody>';
+  $('hall').innerHTML='<thead><tr><th>Season</th><th>Champion</th><th>Notes</th></tr></thead><tbody>'+
+    crowned.map(s=>`<tr class="${s===reign?'lead':''}"><td>${s.y}</td><td><b>${esc(s.champ)}</b></td><td>${s===reign?'Reigning champion':HALL_NOTES[s.y]||(fy.includes(s.y)?'Full standings on record':'Champion only on record')}</td></tr>`).join('')+'</tbody>';
+}
+renderLeague(FILED);
+/* the live feed: anything unexpected leaves the page as it is */
+const leagueClean=j=>{
+  const s=v=>String(v).trim().slice(0,60),arr=v=>Array.isArray(v)?v:[];
+  const races=arr(j.races).filter(r=>Array.isArray(r)&&/^20\d\d-\d\d-\d\d$/.test(r[0])&&r[1]&&r[2]).map(r=>[r[0],s(r[1]),s(r[2])]);
+  const results=arr(j.results).filter(r=>Array.isArray(r)&&+r[0]>2000&&+r[1]>0&&r[2]).map(r=>[+r[0],+r[1],s(r[2])]);
+  return j.ok&&races.length&&results.length?{owners:arr(j.owners).filter(Boolean).map(s),races,results}:null};
+let shown='',everLive=false;
+const leagueNote=t=>{$('leagueLive').textContent=t};
+async function leagueLoad(){
+  try{const d=leagueClean(await (await fetch(SHEET_URL+'?view=league',{signal:AbortSignal.timeout(20000)})).json());if(!d)throw 0;
+    const k=JSON.stringify(d);if(k!==shown){renderLeague(d);shown=k}
+    everLive=true;leagueNote(`Live from the League Office. Last checked at ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}.`)
+  }catch(e){if(!everLive)leagueNote(`The League Office could not be reached. Records are shown as filed on ${FILED_ON}.`)}
+}
+leagueNote(`Records as filed on ${FILED_ON}.`);
+if(SHEET_URL){leagueLoad();setInterval(()=>{if(!document.hidden)leagueLoad()},300000)}
 try{localStorage.removeItem('bobcoStandings')}catch(e){}
 
 /* testimonials */
@@ -586,7 +665,6 @@ const MK=['<circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stro
 $('logos').innerHTML=CO.map(([a,b,m,f])=>`<div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true">${MK[m]}</svg><div style="font-family:${f};${f==='Georgia,serif'?'font-style:italic;':''}${f==='IBM Plex Sans'?'font-weight:600;':''}font-size:16px">${a}${b?`<br><span style="font-size:12px;opacity:.8">${b}</span>`:''}</div></div>`).join('');
 const stars=r=>'★'.repeat(5)+(r>5?' <span class="newb">+1</span>':'');
 let community=[],local=[],fi=0,pinned=null,db=null;
-const SHEET_URL='https://script.google.com/macros/s/AKfycby0WnBzFjO8No7uBqxghR_bcGufifIA1sGFfsRM5ggomFnzCvLH6rCun56CxxUDiTS9Ng/exec'; /* Google Apps Script web app: saves testimonials for approval, returns approved ones */
 const clean=v=>({n:String(v.n).slice(0,60),t:String(v.t||'').slice(0,80),q:String(v.q).slice(0,280),r:Math.max(1,Math.min(5,+v.r||5)),ts:+v.ts||0});
 async function sheetLoad(){try{const j=await (await fetch(SHEET_URL)).json();if(!j.ok)return;community=(j.items||[]).filter(v=>v&&typeof v.q==='string'&&typeof v.n==='string').map(clean);local=local.filter(l=>!community.some(c=>c.n===l.n&&c.q===l.q));render()}catch(e){}}
 const all=()=>[...[...community,...local].sort((a,b)=>b.ts-a.ts).map(x=>({...x,live:1})),...SEED.map(([n,t,q,r])=>({n,t,q,r}))];

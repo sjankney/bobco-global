@@ -18,4 +18,9 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 ## Settings in `index.html`
 
 - `EMBED`: `true` plays the YouTube videos on the page. `false` shows links instead.
-- `SHEET_URL`: the web app URL that saves testimonials for approval and returns the approved ones. While it is empty, a new testimonial shows only to the visitor who wrote it, until they leave the page.
+- `SHEET_URL`: the web app URL for the league tracker sheet. It saves testimonials for approval, returns the approved ones, and returns the race winners and final standings for the League page (`?view=league`). While it is empty, a new testimonial shows only to the visitor who wrote it, until they leave the page.
+- `FILED` and `FILED_ON`: the race winners and final standings built into the page. The League page shows these until the live copy arrives, or if the sheet can't be reached.
+
+## League page
+
+Every table on the League page is worked out in the browser from two lists: race winners and final standings. A new race in the sheet reaches the site within a few minutes, with no commit needed. The current season reads "In progress" and ranks owners by race wins until the sheet has a champion for it.
