@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobCo Global</title>
+<meta name="claude:search" content="A deadpan parody corporate website for BobCo Global, a made-up company with an adopted highway, branded mugs and a fantasy Formula 1 league. It has a vague landing page, a what we do page, a league page with season results, all-time stats, records and Grand Prix history shown by initials, a product collection and a brand style guide. Navy and slate with a spinning globe.">
+<link rel="icon" href="globe.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: deadpan corporate gravitas; every sentence important, none informative.
+   IDEA: a Fortune 500 annual report for a company that does one Adopt-a-Highway and some mugs.
+   PICTURE: the BobCo globe, huge, slowly turning over navy; product and highway art drawn in brand colours.
+   COLOUR and TYPE: Wordmark Navy ground, Globe Slate support, white, one Jerky accent. Audiowide echoes the wordmark; IBM Plex Sans for the fine print.
+   LAYOUT: sticky nav, full-bleed navy hero bands per page, white report sections at 1180px, navy footer. */
+:root{color-scheme:light dark;
+--navy:#3A4D78;--slate:#7F9FB5;--jerky:#B4532A;--deep:#1F2A44;
+--bg:light-dark(#ffffff,#121a2c);--ink:light-dark(#18213a,#e6ecf2);--soft:light-dark(#4b5876,#a9b7c8);
+--mist:light-dark(#eef2f6,#1a2440);--line:light-dark(#d5dde6,#2c3a5c);--card:light-dark(#ffffff,#18223a);
+--hero:light-dark(#3A4D78,#1b2640);--acc:light-dark(#B4532A,#e0855c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Audiowide,"IBM Plex Sans",sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5.4vw,54px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.mist{background:var(--mist)}.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero p{color:#dbe4ee}.lede{font-size:clamp(17px,1.6vw,20px)}
+.muted{color:var(--soft)}.small{font-size:14px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto;padding:8px max(3vw,12px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Audiowide;font-size:18px;color:var(--navy);flex:none}
+:root[data-theme=dark] .brand,.brand{color:light-dark(#3A4D78,#cfdbe7)}
+.brand img{width:38px;height:auto}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.links a:hover{background:var(--mist)}.links a[aria-current]{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;cursor:pointer;font:inherit;font-weight:600;background:none;color:inherit}
+.btn.fill{background:#fff;color:#3A4D78;border-color:#fff}.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+[data-view]{display:none}[data-view].on{display:block}
+/* hero globe */
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(62vh,560px)}
+.orb{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.orb img{position:absolute;inset:12%;width:76%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));animation:spin 60s linear infinite}
+.orb svg{position:absolute;inset:0;width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.orb img{animation:none}}
+@media(max-width:720px){.heroGrid{grid-template-columns:minmax(0,1fr)}.orb{max-width:300px;order:-1}}
+.ticker{background:var(--deep);color:#cfdbe7;font-size:14px;padding:10px max(5vw,16px);display:flex;gap:28px;flex-wrap:wrap}
+.ticker b{color:#fff;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.kpis div{background:var(--card);padding:22px}
+.kpis strong{display:block;font-family:Audiowide;font-size:clamp(30px,3.6vw,42px);color:light-dark(#3A4D78,#bcd0e2);line-height:1.1}
+.fig{position:relative;min-height:400px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.quote{border-left:4px solid var(--slate);padding-left:20px;font-size:18px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--soft);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.lead td{background:color-mix(in srgb,var(--slate) 16%,transparent)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.bars{display:grid;gap:8px}.bar{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;border-radius:4px;background:var(--navy)}.bar:first-child i{background:var(--acc)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.video{display:block;position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 30% 30%,#4d6496,#1F2A44);color:#fff;text-decoration:none}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video img{position:absolute;right:-8%;top:-12%;width:62%;opacity:.35}
+.video .play{position:absolute;left:24px;bottom:22px;display:flex;align-items:center;gap:14px;font-family:Audiowide;font-size:clamp(18px,2.4vw,24px)}
+.video .play b{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.video .play b::after{content:"";border-left:20px solid #3A4D78;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.video:hover .play b{transform:scale(1.06)}
+.prod .ph{width:100%;aspect-ratio:300/220;object-fit:cover;border-radius:10px;margin-bottom:16px;display:block}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.gal figure{flex:0 0 min(78%,340px);margin:0;scroll-snap-align:start}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block}.gal figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.banner{width:100%;border-radius:14px;display:block;margin:24px 0 8px}
+.prod svg{width:100%;height:auto;display:block;background:var(--mist);border-radius:10px;margin-bottom:16px}
+.cart{margin-top:16px;width:100%;justify-content:center;background:var(--navy);color:#fff;border-color:var(--navy)}.cart[disabled]{background:none;color:var(--soft);border-color:var(--line);cursor:not-allowed}
+.oos{font-size:13px;color:var(--acc);margin:8px 0 0;min-height:1.4em}
+.prod dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:12px 0 0}.prod dt{color:var(--soft)}.prod dd{margin:0}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.sw .chip{height:120px;display:flex;align-items:flex-end;padding:12px;font-weight:600}
+.sw .meta{padding:14px 16px;font-size:14px}.sw button{font:inherit;font-size:13px;min-height:36px;margin-top:8px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;padding:0 12px;cursor:pointer}
+.logoTile{border-radius:14px;display:grid;place-items:center;padding:28px;min-height:220px;border:1px solid var(--line)}
+.logoTile img{max-width:100%;max-height:170px}
+.dont img{max-height:120px}
+.org{display:grid;gap:14px;justify-items:center;text-align:center}
+.org .node{background:var(--navy);color:#fff;border-radius:10px;padding:12px 18px;font-weight:600;max-width:260px}
+.org .kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.org .kids .node{background:var(--card);color:var(--ink);border:2px solid var(--slate);font-weight:500;font-size:14px;max-width:none}
+details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+textarea{width:100%;min-height:150px;font:15px/1.5 ui-monospace,monospace;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;align-items:end}
+.podium .card{text-align:center;padding:20px 12px}.podium .p1{order:2;border-top:6px solid #C9A227;padding-top:30px}.podium .p2{order:1;border-top:6px solid #A9B4BF}.podium .p3{order:3;border-top:6px solid #B4532A}
+.podium .pl{font-size:14px;color:var(--soft);margin:0}.podium .nm{font-family:Audiowide;font-size:clamp(26px,4vw,40px);margin:.15em 0;color:light-dark(#3A4D78,#cfdbe7)}
+@media(max-width:600px){.podium{grid-template-columns:minmax(0,1fr)}.podium .p1,.podium .p2,.podium .p3{order:0}}
+table.sortable th{cursor:pointer;user-select:none}table.sortable th[aria-sort]::after{content:" \25BE"}table.sortable th[aria-sort=ascending]::after{content:" \25B4"}
+table.heat td.n{min-width:56px}table.heat td.h{text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.fullList{columns:2 220px;margin:10px 0 0;padding-left:1.6em}.fullList li{padding:3px 0}
+.rec .v{font-family:Audiowide;font-size:26px;color:light-dark(#3A4D78,#cfdbe7);margin:.2em 0}
+.fg{margin:0}.fg figcaption{font-size:15px;margin-top:10px;color:var(--soft)}.hero .fg figcaption{color:#cfdbe7}
+.ph2{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.qs{list-style:none;margin:20px 0 0;padding:0}
+.qs li{font-family:Audiowide;font-size:clamp(18px,2.2vw,24px);line-height:1.3;padding:18px 0;border-top:1px solid var(--line);color:light-dark(#3A4D78,#cfdbe7);text-wrap:balance}
+.big{font-family:Audiowide;font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin:0 0 .5em;color:light-dark(#3A4D78,#cfdbe7);text-wrap:balance}
+.claim p{margin:0;color:var(--soft)}.claim h3{margin:.3em 0 0;font-size:24px}
+.answer{font-family:Audiowide;font-size:clamp(44px,9vw,110px);line-height:1;margin:0 auto;color:#fff;max-width:none}
+.feat{background:#fff;color:#18213a;border-radius:18px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 60px rgba(0,0,0,.3);transition:opacity .35s}
+.feat .tq{font-family:Audiowide;font-size:clamp(20px,2.4vw,27px);line-height:1.3;margin:10px 0 0;color:#3A4D78}
+.stars{color:#C9A227;letter-spacing:2px;font-size:18px}
+.who{margin-top:14px;font-size:14px;color:var(--soft)}.who b{display:block;font-size:15px;color:var(--ink)}.feat .who{color:#4b5876}.feat .who b{color:#18213a}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-top:24px}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center;min-height:88px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--soft);transition:color .2s;line-height:1.1;text-align:left}
+.logo:hover{color:light-dark(#3A4D78,#cfdbe7)}.logo svg{width:30px;height:30px;flex:none}
+.tgrid{columns:3 300px;column-gap:20px;margin-top:24px}
+.tcard{break-inside:avoid;margin:0 0 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.tcard p{margin:8px 0 0}.tcard .note{font-size:13px;color:var(--soft)}
+.tcard.fresh{border:2px solid var(--acc);animation:pop .6s ease}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tcard.fresh{animation:none}.feat{transition:none}}
+.newb{font-size:12px;font-weight:600;color:var(--acc);margin-left:6px;letter-spacing:0}
+.tf{display:grid;gap:16px;max-width:660px}
+.tf label{font-weight:600;font-size:14px;display:grid;gap:6px}
+.tf input,.tf textarea{font:16px/1.45 "IBM Plex Sans",sans-serif;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
+.tf textarea{min-height:130px;resize:vertical}
+.rate{display:flex;gap:6px;flex-wrap:wrap}.rate button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:22px;color:#c3c9d2;cursor:pointer}.rate button.on{color:#C9A227}
+.cnt{font-size:13px;color:var(--soft)}
+footer{background:var(--deep);color:#b9c7d8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer img{width:150px}
+@media(max-width:600px){table{font-size:13px}.bar{grid-template-columns:minmax(0,96px) minmax(0,1fr) 44px}.brand span{display:none}.org .kids{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><nav class="nav">
+  <a class="brand" href="#home"><img src="globe.png" alt=""><span>BobCo Global</span></a>
+  <div class="links scroll">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#what-we-do">What we do</a><a href="#league">F1 league</a><a href="#products">Products</a><a href="#testimonials">Testimonials</a><a href="#style-guide">Style guide</a>
+  </div>
+</nav></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section data-view="home">
+  <div class="band hero"><div class="wrap heroGrid">
+    <div>
+      <h1>Advancing the advancement of what comes next.</h1>
+      <p class="lede">BobCo Global is a diversified, multi-stakeholder enterprise operating at the intersection of several intersections. We exist so that existing can continue.</p>
+      <div class="row" style="margin-top:28px"><a class="btn fill" href="#what-we-do">Explore our impact</a><a class="btn" href="#league">Enter the paddock</a></div>
+    </div>
+    <div class="orb">
+      <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#7F9FB5" stroke-opacity=".45">
+        <ellipse cx="50" cy="50" rx="48" ry="17" transform="rotate(-24 50 50)" stroke-width=".4"/>
+        <ellipse cx="50" cy="50" rx="46" ry="30" transform="rotate(18 50 50)" stroke-width=".3" stroke-dasharray="1 2"/>
+        <circle cx="94" cy="31" r="1.6" fill="#B4532A" stroke="none"/>
+      </svg>
+      <img src="globe.png" alt="The BobCo Global globe">
+    </div>
+  </div></div>
+  <div class="ticker"><span>Operations <b>ongoing</b></span><span>Highway <b>adopted</b></span><span>Synergy index <b>nominal</b></span><span>Jerky reserves <b>classified</b></span><span>Outlook <b>forward</b></span><span>Ramp-up period <b>none</b></span></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Impact at a glance</h2>
+    <p class="muted">Figures audited internally, by us, with enthusiasm.</p>
+    <div class="kpis">
+      <div><strong>½ mile</strong>of Hwy 12, the envy of roadways throughout the world</div>
+      <div><strong>100%</strong>of our goals are, technically, goals</div>
+      <div><strong>24/7/365</strong>commitment, subject to availability</div>
+      <div><strong>6</strong>product categories, each more ceremonial than the last</div>
+    </div>
+  </div></div>
+
+  <div class="band mist"><div class="wrap two">
+    <div>
+      <h2>The BobCo Value Loop</h2>
+      <p>Our proprietary operating model turns ideas into alignment, alignment into leverage, and leverage back into ideas, which is where we wanted to be in the first place.</p>
+      <p>Every BobCo initiative passes through all five stages at least once. Most pass through them continuously. None have exited.</p>
+      <p class="small muted">Patent pending, in the sense that we have not filed one.</p>
+    </div>
+    <div class="fig" id="loop" role="img" aria-label="A circular diagram: Ideate, Align, Leverage, Reflect, Re-ideate, then back to Ideate"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap two">
+    <div>
+      <h2>A message from the Office of the Founder</h2>
+      <p class="quote">When I founded BobCo Global, people asked me what it would do. I told them it would do what needed doing, globally. They asked what that was. I told them we would circle back. We are still circling, and the circle has never been larger.</p>
+      <p class="small muted">Delivered at the annual virtual happy hour, then again for emphasis.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Global</h3><p class="small">We are located on the globe. All of our operations take place there.</p></div>
+      <div class="card"><h3>BobCo</h3><p class="small">We are BobCo. This is non-negotiable and central to the brand.</p></div>
+      <div class="card"><h3>Synergy</h3><p class="small">Two things, together, being more. We have not yet identified the second thing.</p></div>
+      <div class="card"><h3>Jerky</h3><p class="small">The finest smoked meat products that humanity has ever tasted, underpinning our motorsport portfolio.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band hero"><div class="wrap" style="text-align:center">
+    <h2>The future is coming. We are already there, waiting.</h2>
+    <div class="row" style="justify-content:center;margin-top:20px"><a class="btn fill" href="#about">Read our story</a><a class="btn" href="#products">View the collection</a><a class="btn" href="#style-guide">Brand standards</a></div>
+  </div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section data-view="about">
+  <div class="band hero"><div class="wrap two">
+    <div>
+      <h1>About BobCo Global</h1>
+      <p class="lede">The BobCo Global story isn’t “rags to riches”. It isn’t about a small idea that became a successful enterprise through many years of hard work, determination, and a bit of luck.</p>
+    </div>
+    <figure class="fg"><img class="ph2" src="stock-roof.jpg" alt="An executive surveys a small midwestern town and a two-lane highway at sunrise"><figcaption>Leadership surveys the half mile at dawn. Fully formed on arrival.</figcaption></figure>
+  </div></div>
+
+  <div class="band"><div class="wrap" style="max-width:880px">
+    <p class="big">BobCo Global has dominated from DAY ONE.</p>
+    <p class="lede">There was no ramp up period. No plans. No ups and downs, lessons learned, or growing pains. BobCo Global burst forth from nothing to the fully formed entity it is today.</p>
+    <div class="grid" style="margin-top:28px">
+      <div class="card claim"><p>It doesn’t have aspirations—</p><h3>it has always been elite.</h3></div>
+      <div class="card claim"><p>It doesn’t strive to be the best in every field and aspect of business—</p><h3>it already is.</h3></div>
+    </div>
+    <figure class="fg" style="margin-top:28px"><img class="ph2" src="stock-board.jpg" alt="Executives applaud a chart that only goes up" style="aspect-ratio:16/9" loading="lazy"><figcaption>Day one, first quarterly review. The chart has never gone down.</figcaption></figure>
+  </div></div>
+
+  <div class="band mist"><div class="wrap two" style="align-items:start">
+    <div>
+      <h2>But what is BobCo Global? Is it:</h2>
+      <ul class="qs">
+        <li>The greatest fantasy motorsport organization ever assembled?</li>
+        <li>The leading proprietor of the finest smoked meat products that humanity has ever tasted?</li>
+        <li>A lifestyle brand that has exceeded the finest clothiers and influencers in modern history?</li>
+        <li>A home for the exchange of ideas that have improved millions of lives and brought lasting peace and harmony to mankind?</li>
+        <li>The leader in highway adoption and cleanup, ensuring that a half mile stretch of Hwy 12 in Eau Claire County, Wisconsin is the envy of roadways throughout the world?</li>
+        <li>The envy of every great thought leader of the 19th, 20th, and 21st centuries?</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:28px">
+      <figure class="fg"><img class="ph2" src="stock-hand.jpg" alt="Two executives shake hands, one holding a bag of beef jerky" loading="lazy"><figcaption>A strategic partnership, sealed with the finest smoked meat products humanity has ever tasted.</figcaption></figure>
+      <figure class="fg"><img class="ph2" src="stock-team.jpg" alt="A team laughs and points at a laptop" loading="lazy"><figcaption>The exchange of ideas, improving millions of lives as it happens.</figcaption></figure>
+    </div>
+  </div></div>
+
+  <div class="band hero" style="text-align:center"><div class="wrap"><p class="answer">The answer—yes.</p></div></div>
+
+  <div class="band"><div class="wrap" style="max-width:760px">
+    <h2>Everything BobCo Global does is the best.</h2>
+    <p>By reading this brief explanation, YOU are now a better person. You have enriched your life in a way that until now has seemed unattainable. Consider yourself blessed.</p>
+    <p>We hope that you will visit this site regularly and frequently remind yourself of the greatness of BobCo Global.</p>
+    <p class="lede"><b>Thank you.</b></p>
+  </div></div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section data-view="testimonials">
+  <div class="band hero"><div class="wrap two">
+    <div>
+      <h1>Testimonials</h1>
+      <p class="lede">Don’t take our word for it. Take the word of everyone who has ever come near BobCo Global, which is everyone.</p>
+      <div class="row" style="margin-top:24px"><button class="btn fill" type="button" id="toForm">Leave a testimonial</button></div>
+    </div>
+    <div class="feat" id="feat" aria-live="polite"></div>
+  </div></div>
+  <div class="ticker"><span><b id="tCount">12</b> testimonials on record</span><span>Average rating <b>5.0</b>, after rounding</span><span>Would recommend <b>100%</b></span><span>Complaints accepted <b>0</b></span></div>
+
+  <div class="band mist"><div class="wrap">
+    <h2>Trusted by industry leaders, presumably</h2>
+    <p class="muted">A partial list of organizations that have partnered with, admired, or been near BobCo Global.</p>
+    <div class="logos" id="logos"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>What our clients are saying</h2>
+    <p class="muted" id="tStatus">Every word verified by the Office of the Founder, in spirit.</p>
+    <div class="tgrid" id="tGrid"></div>
+  </div></div>
+
+  <div class="band mist" id="formBand"><div class="wrap">
+    <h2>Leave a testimonial</h2>
+    <p>Your words join the permanent record and appear on this page for everyone, immediately. Negative feedback will be interpreted as enthusiasm.</p>
+    <form class="tf" id="tForm" novalidate>
+      <label>Your name<input id="fName" maxlength="60" autocomplete="name" required></label>
+      <label>Title and company <span class="muted" style="font-weight:400">(optional, may be invented)</span><input id="fTitle" maxlength="80" placeholder="Chief Vision Officer, Somewhere Inc."></label>
+      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px" id="rLab">Rating</div><div class="rate" id="rate" role="group" aria-labelledby="rLab"></div></div>
+      <label>Testimonial<textarea id="fText" maxlength="280" required placeholder="BobCo Global changed my life in ways I cannot describe, so I will not."></textarea></label>
+      <div class="row" style="align-items:center;justify-content:space-between"><button class="btn dark" type="submit" id="fSend">Submit testimonial</button><span class="cnt" id="fCnt">0 / 280</span></div>
+      <p class="small" id="fMsg" role="status" style="margin:0;min-height:1.5em"></p>
+    </form>
+    <p class="small muted" style="margin-top:16px">Posted testimonials are public, with the name you type. All companies and people above are fictional. The site owner may remove any post.</p>
+  </div></div>
+</section>
+
+<!-- ================= WHAT WE DO ================= -->
+<section data-view="what-we-do">
+  <div class="band hero"><div class="wrap">
+    <h1>What we do</h1>
+    <p class="lede">Our work spans the full spectrum of the spectrum. Through a portfolio of initiatives, frameworks and commitments, BobCo Global empowers communities to be empowered, at scale, where appropriate.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap grid">
+    <div class="card"><h3>Mission</h3><p class="small">To pursue the mission with missionary zeal, in all missions, globally.</p></div>
+    <div class="card"><h3>Vision</h3><p class="small">A world in which BobCo Global's vision has been realised, as envisioned.</p></div>
+    <div class="card"><h3>Further vision</h3><p class="small">Reserved. The board will reconvene when the first vision is complete.</p></div>
+    <div class="card"><h3>Values</h3><p class="small">Integrity, Alignment, Momentum, and a fourth value currently in review.</p></div>
+  </div></div>
+
+  <div class="band mist"><div class="wrap two">
+    <div>
+      <span class="tag">Flagship initiative</span>
+      <h2 style="margin-top:12px">Adopt-a-Highway, Hwy 12, Eau Claire County</h2>
+      <p>The one thing we can tell you about with confidence. BobCo Global is a proud sponsor of a half mile stretch of Hwy 12 in Eau Claire County, Wisconsin, through the Adopt-a-Highway program. The sign is real (see exhibit). The highway is real. The commitment is, if anything, more real than both.</p>
+      <p>Our roadside stewardship model delivers measurable outcomes in the categories of litter, visibility and being seen by people driving past at highway speed.</p>
+      <p class="small muted">Results: the envy of roadways throughout the world. The highway also remains a highway.</p>
+    </div>
+    <figure style="margin:0;justify-self:center;max-width:440px;width:100%">
+      <img src="highway.jpg" alt="The blue Adopt-a-Highway sign reading BobCo Global, with autumn trees behind it" style="width:100%;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.18);display:block">
+      <figcaption class="small muted" style="margin-top:8px">Field documentation, Eau Claire, Wisconsin. Autumn, fiscally speaking.</figcaption>
+    </figure>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Programs and frameworks</h2>
+    <p class="muted">A selection of our active, pending and theoretical commitments.</p>
+    <div class="grid" style="margin-top:20px">
+      <div class="card"><h3>Strategic Horizon Initiative</h3><p class="small">Identifying the horizon and moving towards it at a responsible pace. Status: horizontal.</p></div>
+      <div class="card"><h3>Global Presence Program</h3><p class="small">Ensuring BobCo Global is present. Early findings confirm that it is.</p></div>
+      <div class="card"><h3>Stakeholder Readiness Framework</h3><p class="small">Stakeholders are being readied. For what, the framework does not say.</p></div>
+      <div class="card"><h3>Office of Continuous Continuity</h3><p class="small">Responsible for making sure things continue. Has continued since its founding.</p></div>
+      <div class="card"><h3>Project Northwind</h3><p class="small">Details forthcoming. Details have been forthcoming since the project began.</p></div>
+      <div class="card"><h3>Motorsport and Protein Division</h3><p class="small">Oversees the <a href="#league">Beef Jerky F1 Fantasy League</a> and its commemorative hardware.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band mist"><div class="wrap two">
+    <div>
+      <h2>Governance</h2>
+      <p>BobCo Global operates under a flat, hierarchical, matrixed structure designed to ensure that every decision reaches the Office of the Founder, and that the Office of the Founder reaches every decision.</p>
+    </div>
+    <div class="org">
+      <div class="node">Office of the Founder</div>
+      <div class="kids"><div class="node">Office of the Founder (Strategy)</div><div class="node">Office of the Founder (Operations)</div><div class="node">Office of the Founder (Jerky)</div></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap" style="max-width:820px">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is BobCo Global a real company?</summary><p>BobCo Global is exactly as real as the commitment behind it.</p></details>
+    <details><summary>What does BobCo Global actually do?</summary><p>Everything BobCo Global does is the best. For specifics, please see above. If you have already seen above, please see it again with fresh eyes.</p></details>
+    <details><summary>How can I invest?</summary><p>You already have, emotionally. Financial instruments are not available at this time or at any other time.</p></details>
+    <details><summary>Where is your headquarters?</summary><p>Our headquarters is wherever the BobCo spirit is. For mail purposes, this is not helpful.</p></details>
+  </div></div>
+</section>
+
+<!-- ================= LEAGUE ================= -->
+<section data-view="league">
+  <div class="band hero"><div class="wrap two">
+    <div>
+      <h1>BobCo Global Beef Jerky F1 Fantasy League</h1>
+      <p class="lede">The greatest fantasy motorsport organization ever assembled. Sponsored by a global entity with interests in beef jerky. Run on GridRival. Contested with honour. Rewarded with 3D-printed medals.</p>
+    </div>
+    <div class="kpis" style="color:var(--ink)">
+      <div><strong>T.W.</strong>reigning champion, 2026</div>
+      <div><strong>6</strong>seasons on record, since 2021</div>
+      <div><strong>93</strong>races tracked</div>
+      <div><strong>14</strong>different race winners</div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h2>2026 season</h2><span class="tag">Certified</span></div>
+    <p class="muted">23 races. 10 different race winners. One champion, confirmed by the League Office after extensive review of the GridRival screen.</p>
+    <div class="podium" id="podium"></div>
+    <h3 style="margin-top:36px">Race wins, 2026</h3>
+    <div class="bars" id="bars26"></div>
+  </div></div>
+
+  <div class="band mist"><div class="wrap">
+    <h2>All-time standings</h2>
+    <p class="muted">Every owner on record, ranked by race wins. Select a column heading to re-rank the board, which is the closest thing BobCo Global offers to accountability.</p>
+    <div class="scroll" style="margin-top:10px"><table id="allTime" class="sortable"></table></div>
+    <p class="small muted" style="margin-top:10px">Average finish counts seasons with full standings only, 2023 to 2026. The best average finish record needs 2 or more of them. Race data covers 2023 to 2026.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Season by season</h2>
+    <div class="scroll" style="margin-top:10px"><table class="stack" id="seasons"></table></div>
+    <h3 style="margin-top:36px">Race wins by season</h3>
+    <div class="scroll"><table id="heat" class="heat"></table></div>
+    <details style="margin-top:20px"><summary>Full final standings, 2026</summary><ol class="fullList" id="full2026"></ol></details>
+    <details><summary>Full final standings, 2025</summary><ol class="fullList" id="full2025"></ol></details>
+    <details><summary>Full final standings, 2024</summary><ol class="fullList" id="full2024"></ol></details>
+    <details><summary>Full final standings, 2023</summary><ol class="fullList" id="full2023"></ol></details>
+  </div></div>
+
+  <div class="band mist"><div class="wrap">
+    <h2>League records</h2>
+    <p class="muted">Ratified by the Office of the Founder. Appeals are welcome and will be filed.</p>
+    <div class="grid" id="records" style="margin-top:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))"></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Grand Prix stats</h2>
+    <p class="muted">25 Grands Prix on record. Seven have been won twice by the same owner, which the League Office describes as a pattern.</p>
+    <div class="scroll" style="margin-top:10px"><table class="stack" id="gps"></table></div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>The hardware</h2>
+    <p>Victory in the BobCo Global Beef Jerky F1 Fantasy League is recognised with a perpetual trophy and 3D-printed medals, manufactured in-house to exacting tolerances by the Motorsport and Protein Division.</p>
+    <div class="gal" id="gal" tabindex="0" aria-label="Photos of the trophy and medals">
+      <figure><img src="trophy-podium.jpg" alt="The tire trophy with the 2025 podium medals on their stands" loading="lazy"><figcaption>The perpetual trophy, with the 2025 podium medals on their stands.</figcaption></figure>
+      <figure><img src="trophy-close.jpg" alt="The tire trophy reading F1 Fantasy, BobCo Global Beef Jerky World Champion" loading="lazy"><figcaption>"Beef Jerky World Champion." Engraving space is reserved through the decade.</figcaption></figure>
+      <figure><img src="champion-shelf.jpg" alt="The 2025 World Champion medal and race-winner medals on stands" loading="lazy"><figcaption>The 2025 champion's display, as maintained by its custodian.</figcaption></figure>
+      <figure><img src="race-medals.jpg" alt="Gold race-winner medals for Bahrain, Azerbaijan and British Grands Prix on league ribbons" loading="lazy"><figcaption>Race-winner medals, with ribbons printed in the league name.</figcaption></figure>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="gPrev" aria-label="Previous photo">Previous</button><button class="btn" id="gNext" aria-label="Next photo">Next</button></div>
+    <img class="banner" src="medal-row.jpg" alt="A row of 2025 race-winner medals laid out on a table" loading="lazy">
+    <p class="small muted">Every medal is 3D printed by SteveCo Medals, an approved BobCo Global supplier, and names the race, the season and the winner.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin-top:28px">
+      <div><div id="vTrophy"></div><h3 style="margin-top:14px">The trophy</h3></div>
+      <div><div id="vMedals"></div><h3 style="margin-top:14px">The medals</h3></div>
+    </div>
+  </div></div>
+
+  <div class="band mist"><div class="wrap two" style="align-items:start">
+    <div>
+      <h2>Hall of Champions</h2>
+      <table class="stack"><thead><tr><th>Season</th><th>Champion</th><th>Notes</th></tr></thead><tbody>
+        <tr class=""><td>2021</td><td><b>T.W.</b></td><td>Inaugural season, champion only on record</td></tr><tr class=""><td>2022</td><td><b>S.A.</b></td><td>Champion only on record</td></tr><tr class=""><td>2023</td><td><b>E.M.</b></td><td>Full standings on record</td></tr><tr class=""><td>2024</td><td><b>P.A.</b></td><td>Full standings on record</td></tr><tr class=""><td>2025</td><td><b>S.A.</b></td><td>Trophy handed over, medals printed</td></tr><tr class="lead"><td>2026</td><td><b>T.W.</b></td><td>Reigning champion</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h2>Official communiqués</h2>
+      <table class="stack"><thead><tr><th>Date</th><th>Bulletin</th></tr></thead><tbody>
+        <tr><td>Aug 20, 2026</td><td>Mid-Year Review, with a virtual happy hour</td></tr>
+        <tr><td>Mar 2, 2026</td><td>2026 season announcement: GridRival, $25 entry</td></tr>
+        <tr><td>Dec 8, 2025</td><td>2025 season recap: S.A. wins the season</td></tr>
+      </tbody></table>
+    </div>
+  </div></div>
+  <div class="band" style="padding-block:20px"><div class="wrap"><p class="small muted" style="margin:0">Owners appear by initials, at the request of the League Office. Figures from League Office records, 2021 to 2026.</p></div></div>
+</section>
+
+<section data-view="products">
+  <div class="band hero"><div class="wrap">
+    <h1>The BobCo Collection</h1>
+    <p class="lede">Physical manifestations of an intangible commitment, from a lifestyle brand that has exceeded the finest clothiers and influencers in modern history. Each item is produced in limited quantities, for reasons we describe as strategic.</p>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <p class="small muted">Medal and trophy shown in field photography. Remaining items illustrated while their photography is with the Office of the Founder for approval.</p>
+    <div class="grid" id="prods" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))"></div>
+  </div></div>
+</section>
+
+<!-- ================= STYLE GUIDE ================= -->
+<section data-view="style-guide">
+  <div class="band hero"><div class="wrap">
+    <h1>Brand standards</h1>
+    <p class="lede">The BobCo Global identity is a sacred trust. These standards ensure that every application of the brand projects the same unwavering, non-specific authority.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>The logo</h2>
+    <p>The full lockup pairs the Globe, which represents the globe, with the Wordmark, which represents BobCo. Keep clear space around it equal to the height of the letter O in GLOBAL.</p>
+    <div class="grid" style="margin-top:20px">
+      <div><div class="logoTile" style="background:#fff"><img src="logo.png" alt="BobCo Global full logo"></div><p class="small" style="margin-top:8px">Primary, on white</p></div>
+      <div><div class="logoTile" style="background:#3A4D78"><img src="logo-knockout.png" alt="BobCo Global logo, knockout version"></div><p class="small" style="margin-top:8px">Knockout, on Wordmark Navy</p></div>
+      <div><div class="logoTile" style="background:#1F2A44"><img src="globe.png" alt="BobCo Global globe mark" style="max-height:150px"></div><p class="small" style="margin-top:8px">Globe mark, for favicons and moments of quiet confidence</p></div>
+    </div>
+    <h3 style="margin-top:36px">Never do this</h3>
+    <div class="grid dont">
+      <div><div class="logoTile" style="background:#fff"><img src="logo.png" alt="" style="transform:scaleX(1.6) scaleY(.7)"></div><p class="small">Do not stretch. The globe is a sphere, not an ambition.</p></div>
+      <div><div class="logoTile" style="background:#fff"><img src="logo.png" alt="" style="filter:hue-rotate(150deg) saturate(4)"></div><p class="small">Do not recolour. BobCo is not a seasonal brand.</p></div>
+      <div><div class="logoTile" style="background:#fff"><img src="logo.png" alt="" style="transform:rotate(17deg)"></div><p class="small">Do not tilt. BobCo Global is always level with you.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band mist"><div class="wrap">
+    <h2>Colour</h2>
+    <p>Sampled directly from the master logo. Primary colours carry the brand; support colours keep it upright; Jerky is used sparingly, like the real thing.</p>
+    <div class="grid" id="swatches" style="margin-top:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))"></div>
+    <h3 style="margin-top:36px">Contrast</h3>
+    <div class="scroll"><table class="stack" id="contrast"></table></div>
+  </div></div>
+
+  <div class="band"><div class="wrap two" style="align-items:start">
+    <div>
+      <h2>Typography</h2>
+      <p>Audiowide echoes the rounded, squared-off letterforms of the Wordmark and is reserved for headings. IBM Plex Sans handles everything else with the calm of a quarterly filing.</p>
+      <div class="card" style="margin-top:16px">
+        <div style="font-family:Audiowide;font-size:44px;line-height:1.1;color:light-dark(#3A4D78,#cfdbe7)">Display 44</div>
+        <div style="font-family:Audiowide;font-size:32px;margin-top:10px">Heading 32</div>
+        <div style="font-family:Audiowide;font-size:19px;margin-top:10px">Subheading 19</div>
+        <div style="margin-top:10px">Body 16.5, IBM Plex Sans. We are pleased to announce continued progress.</div>
+        <div class="small muted" style="margin-top:6px">Caption 14, for disclaimers and the truth.</div>
+      </div>
+    </div>
+    <div>
+      <h2>Voice</h2>
+      <table class="stack"><thead><tr><th>Say</th><th>Instead of</th></tr></thead><tbody>
+        <tr><td>We are exploring opportunities across the value chain.</td><td>We made some mugs.</td></tr>
+        <tr><td>A community stewardship partnership.</td><td>We pick up litter.</td></tr>
+        <tr><td>Strategic motorsport engagement.</td><td>Fantasy F1 with friends.</td></tr>
+        <tr><td>Details are forthcoming.</td><td>We do not know.</td></tr>
+        <tr><td>It has always been elite.</td><td>We are working on it.</td></tr>
+        <tr><td>There was no ramp up period.</td><td>We started small.</td></tr>
+      </tbody></table>
+      <h3 style="margin-top:28px">Components</h3>
+      <div class="row"><a class="btn dark" href="#home">Primary action</a><span class="btn" style="color:light-dark(#3A4D78,#cfdbe7)">Secondary</span><span class="tag">Accent tag</span></div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <img src="logo-knockout.png" alt="BobCo Global">
+  <div><p style="margin:0">© 2026 BobCo Global. All rights reserved, and several others pending.</p>
+  <p style="margin:0">A parody brand founded in spirit by Bob. No synergies were harmed.</p>
+  <p style="margin:0">By reading this, you are now a better person. Consider yourself blessed.</p></div>
+</div></footer>
+
+<script>
+{
+const EMBED=true; // true = real YouTube players (for hosting outside Claude)
+const VIDEOS={vTrophy:['WNJQRErjJW4','Watch the trophy'],vMedals:['glhkCkPA20I','Watch the medals']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* videos */
+for(const [el,[id,label]] of Object.entries(VIDEOS)){
+  $(el).innerHTML=EMBED
+    ?`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${label}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
+    :`<a class="video" href="https://youtu.be/${id}" target="_blank" rel="noopener"><img src="globe.png" alt=""><span class="play"><b></b>${label}</span></a>`;
+}
+
+/* league */
+const L={"own": [["E.M.", "12", "13%", "1", "1", "1", "4.3", "4", "11", "8", "3"], ["S.A.", "11", "12%", "2", "3", "1", "5.3", "5", "10", "4", "2"], ["T.W.", "11", "12%", "2", "3", "1", "3.5", "5", "11", "4", "1"], ["S.P.", "10", "11%", "0", "0", "4", "7.0", "3", "9", "6", "2"], ["E.B.", "9", "10%", "0", "1", "3", "7.0", "4", "6", "3", "1"], ["S.C.", "8", "9%", "0", "3", "2", "4.5", "4", "7", "3", "2"], ["P.A.", "6", "6%", "1", "1", "1", "7.3", "4", "6", "6", "1"], ["B.M.", "6", "6%", "0", "0", "4", "6.8", "4", "6", "3", "1"], ["A.O.", "5", "5%", "0", "0", "8", "8.0", "2", "5", "3", "1"], ["M.G.", "5", "5%", "0", "0", "5", "7.3", "4", "5", "3", "1"], ["B.S.", "3", "3%", "0", "1", "3", "3.0", "1", "3", "3", "1"], ["M.A.", "3", "3%", "0", "1", "2", "4.8", "4", "3", "3", "2"], ["B.C.", "2", "2%", "0", "0", "13", "13.3", "3", "2", "2", "1"], ["C.T.", "2", "2%", "0", "0", "12", "12.5", "2", "2", "1", "1"], ["J.O.", "0", "0%", "0", "0", "11", "11.5", "4", "0", "0", "0"]], "seasons": [["2021", 0, "T.W.", "", "", "", "", ""], ["2022", 0, "S.A.", "", "", "", "", ""], ["2023", 22, "E.M.", "S.A.", "S.C.", "E.M.", 8, 7], ["2024", 24, "P.A.", "M.A.", "E.B.", "P.A.", 6, 10], ["2025", 24, "S.A.", "T.W.", "S.C.", "S.P.", 6, 9], ["2026", 23, "T.W.", "S.C.", "B.S.", "S.P.", 4, 10]], "champWins": {"2023": 8, "2024": 6, "2025": 4, "2026": 3}, "wbs": [["E.M.", 8, 1, 2, 1], ["S.A.", 4, 2, 4, 1], ["T.W.", 3, 1, 4, 3], ["S.P.", 0, 0, 6, 4], ["E.B.", 1, 3, 2, 3], ["S.C.", 2, 1, 2, 3], ["P.A.", 0, 6, 0, 0], ["B.M.", 0, 2, 1, 3], ["A.O.", 3, 2, 0, 0], ["M.G.", 1, 3, 0, 1], ["B.S.", 0, 0, 0, 3], ["M.A.", 0, 3, 0, 0], ["B.C.", 0, 0, 2, 0], ["C.T.", 0, 0, 1, 1], ["J.O.", 0, 0, 0, 0]], "full": {"2023": ["E.M.", "S.A.", "S.C.", "B.M.", "T.W.", "M.G.", "M.A.", "A.O.", "P.A.", "E.B.", "J.O."], "2025": ["S.A.", "T.W.", "S.C.", "M.A.", "E.M.", "S.P.", "E.B.", "M.G.", "B.M.", "P.A.", "J.O.", "C.T.", "B.C."], "2026": ["T.W.", "S.C.", "B.S.", "S.P.", "B.M.", "M.A.", "E.M.", "E.B.", "P.A.", "M.G.", "S.A.", "J.O.", "C.T.", "B.C."], "2024": ["P.A.", "M.A.", "E.B.", "E.M.", "M.G.", "T.W.", "S.A.", "A.O.", "B.M.", "S.C.", "S.P.", "J.O.", "B.C."]}, "gp": [["Abu Dhabi Grand Prix", "4", "4", "", "B.M.", "12/6/2026"], ["Australian Grand Prix", "4", "4", "", "E.M.", "3/8/2026"], ["Austrian Grand Prix", "4", "4", "", "M.G.", "6/28/2026"], ["Azerbaijan Grand Prix", "4", "3", "E.B. (2)", "E.B.", "9/26/2026"], ["Bahrain Grand Prix", "4", "4", "", "C.T.", "10/4/2026"], ["Barcelona Grand Prix", "1", "1", "", "S.A.", "6/14/2026"], ["Belgian Grand Prix", "4", "4", "", "T.W.", "7/19/2026"], ["British Grand Prix", "4", "3", "E.B. (2)", "E.B.", "7/5/2026"], ["Canadian Grand Prix", "4", "3", "E.M. (2)", "B.M.", "5/24/2026"], ["Chinese Grand Prix", "3", "3", "", "B.M.", "3/15/2026"], ["Dutch Grand Prix", "4", "4", "", "S.P.", "8/23/2026"], ["Emilia Romagna Grand Prix", "2", "2", "", "E.M.", "5/18/2025"], ["Hungarian Grand Prix", "4", "4", "", "S.P.", "7/26/2026"], ["Italian Grand Prix", "4", "4", "", "B.S.", "9/6/2026"], ["Japanese Grand Prix", "4", "4", "", "E.B.", "3/29/2026"], ["Las Vegas Grand Prix", "4", "4", "", "S.C.", "11/21/2026"], ["Mexico City Grand Prix", "4", "3", "S.P. (2)", "S.P.", "11/1/2026"], ["Miami Grand Prix", "4", "3", "S.A. (2)", "B.S.", "5/3/2026"], ["Monaco Grand Prix", "4", "4", "", "T.W.", "6/7/2026"], ["Qatar Grand Prix", "4", "3", "E.B. (2)", "S.C.", "11/29/2026"], ["São Paulo Grand Prix", "4", "4", "", "S.P.", "11/8/2026"], ["Saudi Arabian Grand Prix", "3", "3", "", "S.P.", "4/20/2025"], ["Singapore Grand Prix", "4", "3", "S.C. (2)", "S.C.", "10/11/2026"], ["Spanish Grand Prix", "4", "4", "", "T.W.", "9/13/2026"], ["United States Grand Prix", "4", "4", "", "B.S.", "10/25/2026"]], "rec": [["Most championships", "S.A., T.W.", "2"], ["Most season podiums", "S.A., T.W., S.C.", "3"], ["Most race wins, all time", "E.M.", "12"], ["Most race wins in one season", "E.M.", "8"], ["Longest win streak", "E.M.", "3 races"], ["Most different Grands Prix won", "E.M., T.W.", "11"], ["Best average finish, 2 or more seasons", "T.W.", "3.5"], ["Most seasons on record", "S.A., T.W.", "5"], ["Longest current dry spell", "M.A.", "60 races"], ["Fewest race wins, among winners", "B.C., C.T.", "2"], ["Yet to win a race", "J.O.", "Pending"]], "podium": [["1st", "T.W."], ["2nd", "S.C."], ["3rd", "B.S."]]};
+$('podium').innerHTML=L.podium.map(([p,n],i)=>`<div class="card p${i+1}"><p class="pl">${p} place</p><div class="nm">${esc(n)}</div><p class="small muted" style="margin:0">${i?'':'2026 Beef Jerky World Champion'}</p></div>`).join('');
+{const r=L.wbs.map(w=>[w[0],w[4]]).filter(w=>w[1]>0).sort((a,b)=>b[1]-a[1]),top=r[0][1];
+$('bars26').innerHTML=r.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><i style="width:${v/top*100}%"></i><span>${v}</span></div>`).join('');}
+const COLS=[['Owner','s'],['Race wins','n'],['Share of wins','n'],['Titles','n'],['Podiums','n'],['Best finish','n'],['Avg finish','n'],['Seasons','n'],['Grands Prix won','n'],['Most wins in a season','n'],['Longest win streak','n']];
+let sortK=1,sortD=-1;
+function renderAll(){const r=[...L.own].sort((a,b)=>{const x=COLS[sortK][1]==='n'?parseFloat(a[sortK]):a[sortK],y=COLS[sortK][1]==='n'?parseFloat(b[sortK]):b[sortK];
+  const ex=x===''||Number.isNaN(x),ey=y===''||Number.isNaN(y);if(ex!==ey)return ex?1:-1;return (x>y?1:x<y?-1:0)*sortD||parseFloat(b[1])-parseFloat(a[1])});
+  $('allTime').innerHTML='<thead><tr><th class="n">#</th>'+COLS.map(([h,t],i)=>`<th class="${t==='n'?'n':''}" data-k="${i}" tabindex="0"${i===sortK?` aria-sort="${sortD<0?'descending':'ascending'}"`:''}>${h}</th>`).join('')+'</tr></thead><tbody>'+
+  r.map((o,i)=>`<tr class="${i?'':'lead'}"><td class="n">${i+1}</td><td><b>${esc(o[0])}</b></td>${o.slice(1).map(v=>`<td class="n">${v===''?'—':esc(v)}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+renderAll();
+const sortBy=k=>{k=+k;if(k===sortK)sortD*=-1;else{sortK=k;sortD=(k===5||k===6||k===0)?1:-1}renderAll()};
+$('allTime').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(th)sortBy(th.dataset.k)});
+$('allTime').addEventListener('keydown',e=>{const th=e.target.closest('th[data-k]');if(th&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sortBy(th.dataset.k)}});
+$('seasons').innerHTML='<thead><tr><th>Season</th><th class="n">Races</th><th>Champion</th><th>2nd</th><th>3rd</th><th>Most race wins</th><th class="n">Different winners</th><th class="n">Champion\'s race wins</th></tr></thead><tbody>'+
+  [...L.seasons].reverse().map(s=>`<tr><td><b>${s[0]}</b></td><td class="n">${s[1]||'—'}</td><td><b>${esc(s[2])}</b></td><td>${esc(s[3])||'—'}</td><td>${esc(s[4])||'—'}</td><td>${s[5]?esc(s[5])+' ('+s[6]+')':'—'}</td><td class="n">${s[7]||'—'}</td><td class="n">${L.champWins[s[0]]??'—'}</td></tr>`).join('')+'</tbody>';
+{const mx=Math.max(...L.wbs.flatMap(w=>w.slice(1)));
+$('heat').innerHTML='<thead><tr><th>Owner</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026</th><th class="n">Total</th></tr></thead><tbody>'+
+  L.wbs.map(w=>`<tr><td><b>${esc(w[0])}</b></td>${w.slice(1).map(v=>`<td class="h" style="background:color-mix(in srgb,#3A4D78 ${Math.round(v/mx*85)}%,transparent);color:${v/mx>.5?'#fff':'inherit'}">${v||''}</td>`).join('')}<td class="n"><b>${w.slice(1).reduce((a,b)=>a+b,0)}</b></td></tr>`).join('')+'</tbody>';}
+for(const y of ['2023','2024','2025','2026'])$('full'+y).innerHTML=L.full[y].map(n=>`<li>${esc(n)}</li>`).join('');
+$('records').innerHTML=L.rec.map(([h,who,v])=>`<div class="card rec"><p class="small muted" style="margin:0">${esc(h)}</p><div class="v">${esc(v)}</div><p style="margin:0">${esc(who)}</p></div>`).join('');
+$('gps').innerHTML='<thead><tr><th>Grand Prix</th><th class="n">Times raced</th><th class="n">Different winners</th><th>Won twice by</th><th>Last winner</th><th>Last raced</th></tr></thead><tbody>'+
+  L.gp.map(g=>`<tr><td><b>${esc(g[0])}</b></td><td class="n">${g[1]}</td><td class="n">${g[2]}</td><td>${esc(g[3])||'—'}</td><td>${esc(g[4])}</td><td>${esc(g[5])}</td></tr>`).join('')+'</tbody>';
+try{localStorage.removeItem('bobcoStandings')}catch(e){}
+
+/* testimonials */
+{const SEED=[
+['Gerald Thornbury','Chief Alignment Officer, Synergetica Global Holdings','I don’t know what BobCo Global does, and I have never felt more confident in a partner.',5],
+['Patricia Vandersloot','VP of Circular Initiatives, Circle Back Consulting','They circled back. Then they circled back again. Our quarterly numbers are now perfectly round.',5],
+['Dr. Marcus Ellingwood III','Strategic Strategies Inc.','We engaged BobCo Global for a six-month strategy review. It took eleven minutes. They said that was the strategy.',5],
+['Rolf Haagendahl','Head of Protein Procurement, Meatwave Capital','Ate the jerky. Saw the future. Six stars.',6],
+['Bev Quimby','Owner, Hwy 12 Gravel & Sons','Our road is fine. Their road is the envy of roadways throughout the world. I think about this constantly.',5],
+['Kendra Ashcombe','Senior Thinker, Thought Leadership Ltd.','I put the BobCo sticker on my laptop and my laptop has since been promoted twice.',5],
+['Dale Prestwick','Founder, Pivot Pivot Pivot','BobCo Global helped us pivot. Then pivot again. We are now facing the original direction, but with momentum.',5],
+['Imogen Farthingale','Director of Deliverables, Paradigmatic Solutions LLC','I asked for a deliverable. I received a coaster. I have never felt more fulfilled.',5],
+['Hollis Brandvold','President, Omni-Omni','They didn’t exceed our expectations. They were already above them when we arrived.',5],
+['Lorraine Pfeffernuss','Ozone Layer Partners','I was skeptical. Then I read the About page. I am now a better person, as promised.',5],
+['Chet Ramsbottom','Chief Visionary, Blue Ocean Puddle Co.','I would recommend BobCo Global to anyone. I have recommended BobCo Global to everyone. Some of them were geese.',5],
+['Yvette Sorensby','Head of Outcomes, Leveraged Outcomes Group','Before BobCo Global, we had goals. Now we have had goals for longer.',5]];
+const CO=[['Synergetica','Global Holdings',0,'Audiowide'],['Circle Back','Consulting',1,'Georgia,serif'],['STRATEGIC STRATEGIES','Inc.',2,'IBM Plex Sans'],['Meatwave','Capital',3,'Audiowide'],['Hwy 12 Gravel','& Sons',4,'Georgia,serif'],['Thought Leadership','Ltd.',5,'IBM Plex Sans'],['Pivot Pivot Pivot','',6,'Audiowide'],['Paradigmatic','Solutions LLC',7,'Georgia,serif'],['OMNI-OMNI','',8,'IBM Plex Sans'],['Ozone Layer','Partners',9,'Audiowide'],['Blue Ocean Puddle','Co.',10,'Georgia,serif'],['Leveraged Outcomes','Group',11,'IBM Plex Sans']];
+const MK=['<circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="15" cy="15" r="4" fill="currentColor"/>','<path d="M15 3a12 12 0 1 1-11 7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M1 6l3 5 5-3" fill="none" stroke="currentColor" stroke-width="3"/>','<rect x="3" y="3" width="10" height="10" fill="currentColor"/><rect x="17" y="17" width="10" height="10" fill="currentColor"/><rect x="17" y="3" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/>','<path d="M2 20q6-12 13 0t13 0" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 12q6-12 13 0t13 0" fill="none" stroke="currentColor" stroke-width="3" opacity=".5"/>','<path d="M15 2l13 26H2z" fill="currentColor"/>','<path d="M15 3a7 7 0 0 1 4 13v4h-8v-4a7 7 0 0 1 4-13z" fill="currentColor"/><rect x="11" y="22" width="8" height="3" fill="currentColor"/>','<path d="M4 15h16M14 8l7 7-7 7M26 4v22" fill="none" stroke="currentColor" stroke-width="3"/>','<path d="M15 2l12 7v12l-12 7-12-7V9z" fill="none" stroke="currentColor" stroke-width="3"/>','<path d="M8 15a5 5 0 1 1 7 0 5 5 0 1 0 7 0" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="8" cy="15" r="6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="22" cy="15" r="6" fill="none" stroke="currentColor" stroke-width="3"/>','<circle cx="15" cy="15" r="13" fill="currentColor" opacity=".25"/><circle cx="15" cy="15" r="8" fill="currentColor" opacity=".55"/><circle cx="15" cy="15" r="3" fill="currentColor"/>','<ellipse cx="15" cy="20" rx="13" ry="5" fill="currentColor"/><path d="M6 14q9-10 18 0" fill="none" stroke="currentColor" stroke-width="3"/>','<rect x="3" y="18" width="5" height="9" fill="currentColor"/><rect x="12" y="11" width="5" height="16" fill="currentColor"/><rect x="21" y="3" width="5" height="24" fill="currentColor"/>'];
+$('logos').innerHTML=CO.map(([a,b,m,f])=>`<div class="logo"><svg viewBox="0 0 30 30" aria-hidden="true">${MK[m]}</svg><div style="font-family:${f};${f==='Georgia,serif'?'font-style:italic;':''}${f==='IBM Plex Sans'?'font-weight:600;':''}font-size:16px">${a}${b?`<br><span style="font-size:12px;opacity:.8">${b}</span>`:''}</div></div>`).join('');
+const stars=r=>'★'.repeat(5)+(r>5?' <span class="newb">+1</span>':'');
+let community=[],local=[],fi=0,pinned=null,db=null;
+const SHEET_URL=''; /* hosted copy: paste the Google Apps Script web app URL here to save testimonials to the sheet */
+const clean=v=>({n:String(v.n).slice(0,60),t:String(v.t||'').slice(0,80),q:String(v.q).slice(0,280),r:Math.max(1,Math.min(5,+v.r||5)),ts:+v.ts||0});
+async function sheetLoad(){try{const j=await (await fetch(SHEET_URL)).json();if(!j.ok)return;community=(j.items||[]).filter(v=>v&&typeof v.q==='string'&&typeof v.n==='string').map(clean);local=local.filter(l=>!community.some(c=>c.ts===l.ts&&c.q===l.q));render()}catch(e){}}
+const all=()=>[...[...community,...local].sort((a,b)=>b.ts-a.ts).map(x=>({...x,live:1})),...SEED.map(([n,t,q,r])=>({n,t,q,r}))];
+function card(x){const note=x.live&&x.r<5?`<p class="note">Submitted as ${x.r} star${x.r>1?'s':''}. Rounded up per policy.</p>`:'';
+ return `<article class="tcard${x.live?' fresh':''}"><div class="stars">${stars(x.r)}${x.live?'<span class="newb">New</span>':''}</div><p>“${esc(x.q)}”</p>${note}<div class="who"><b>${esc(x.n)}</b>${esc(x.t||'Valued stakeholder')}</div></article>`}
+function feat(){const L=all(),x=pinned||L[fi%L.length];const f=$('feat');f.style.opacity=0;
+ setTimeout(()=>{f.innerHTML=`<div class="stars">${stars(x.r)}</div><p class="tq">“${esc(x.q)}”</p><div class="who"><b>${esc(x.n)}</b>${esc(x.t||'Valued stakeholder')}</div>`;f.style.opacity=1},200)}
+function render(){const L=all();$('tGrid').innerHTML=L.map(card).join('');$('tCount').textContent=L.length.toLocaleString()}
+render();feat();
+const featTimer=setInterval(()=>{if(!document.querySelector('[data-view=testimonials].on'))return;pinned=null;fi++;feat()},7000);
+let rating=5;const rb=$('rate');rb.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" data-r="${i}" aria-label="${i} star${i>1?'s':''}">★</button>`).join('');
+const paint=()=>rb.querySelectorAll('button').forEach(b=>{const on=+b.dataset.r<=rating;b.classList.toggle('on',on);b.setAttribute('aria-pressed',+b.dataset.r===rating)});paint();
+rb.addEventListener('click',e=>{const b=e.target.closest('button');if(b){rating=+b.dataset.r;paint()}});
+$('fText').addEventListener('input',()=>$('fCnt').textContent=$('fText').value.length+' / 280');
+$('toForm').addEventListener('click',()=>{$('formBand').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('fName').focus({preventScroll:true}),400)});
+$('tForm').addEventListener('submit',async e=>{e.preventDefault();const n=$('fName').value.trim(),q=$('fText').value.trim(),t=$('fTitle').value.trim();
+ if(!n||!q){$('fMsg').textContent='Please add your name and a few words of praise.';return}
+ const x={n:n.slice(0,60),t:t.slice(0,80),q:q.slice(0,280),r:rating,ts:Date.now()};$('fSend').disabled=true;$('fMsg').textContent='Submitting to the permanent record…';
+ let shared=false;if(SHEET_URL){try{const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify(x)});shared=!!(await r.json()).ok}catch(err){}if(shared)community.push(x)}else if(db){try{await db.doc('tst/'+x.ts.toString(36)+Math.random().toString(36).slice(2,8)).set(x);shared=true}catch(err){}}
+ if(!shared)local.push(x);
+ pinned={...x,live:1};render();feat();$('tForm').reset();rating=5;paint();$('fCnt').textContent='0 / 280';$('fSend').disabled=false;
+ $('fMsg').textContent=shared?'Thank you. Your testimonial is now part of the permanent record, for everyone.':'Thank you. It shows on this device; adding it for everyone needs the site\'s testimonial sheet to be connected.';
+ $('tGrid').scrollIntoView({behavior:'smooth',block:'start'})});
+(async()=>{if(SHEET_URL){sheetLoad();setInterval(sheetLoad,60000);return}try{db=await window.claude?.use?.('db')}catch(e){db=null}if(!db)return;
+ const tm=setTimeout(()=>{$('tStatus').textContent='Every word verified by the Office of the Founder, in spirit.'},10000);
+ try{db.collection('tst').onSnapshot(s=>{clearTimeout(tm);community=s.docs.map(d=>d.data()).filter(v=>v&&typeof v.q==='string'&&typeof v.n==='string').map(v=>({n:String(v.n).slice(0,60),t:String(v.t||'').slice(0,80),q:String(v.q).slice(0,280),r:Math.max(1,Math.min(5,+v.r||5)),ts:+v.ts||0}));
+  local=local.filter(l=>!community.some(c=>c.ts===l.ts&&c.q===l.q));render()},()=>clearTimeout(tm))}catch(e){}})();
+}
+
+/* gallery */
+const gal=$('gal');const gStep=d=>gal.scrollBy({left:d*(gal.firstElementChild.offsetWidth+16),behavior:'smooth'});
+$('gPrev').addEventListener('click',()=>gStep(-1));$('gNext').addEventListener('click',()=>gStep(1));
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gStep(1);if(e.key==='ArrowLeft')gStep(-1)});
+
+/* products */
+const G='<image href="globe.png" ';
+const ART={
+mug:`<svg viewBox="0 0 300 220"><ellipse cx="150" cy="196" rx="80" ry="10" fill="#000" opacity=".12"/><path d="M210 80 q50 0 50 45 t-50 45" fill="none" stroke="#e9eef3" stroke-width="16"/><path d="M210 80 q50 0 50 45 t-50 45" fill="none" stroke="#c9d4de" stroke-width="4"/><rect x="90" y="50" width="125" height="145" rx="12" fill="#f7f9fb" stroke="#c9d4de" stroke-width="2"/><ellipse cx="152" cy="52" rx="62" ry="9" fill="#3A4D78"/>${G}x="112" y="80" width="80" height="80"/><text x="152" y="182" text-anchor="middle" font-family="Audiowide" font-size="16" fill="#3A4D78">BOBCO</text></svg>`,
+coaster:`<svg viewBox="0 0 300 220"><ellipse cx="160" cy="118" rx="96" ry="88" fill="#000" opacity=".1"/><circle cx="150" cy="110" r="90" fill="#3A4D78"/><circle cx="150" cy="110" r="80" fill="none" stroke="#7F9FB5" stroke-width="2" stroke-dasharray="4 5"/>${G}x="100" y="52" width="100" height="100"/><text x="150" y="172" text-anchor="middle" font-family="Audiowide" font-size="18" fill="#fff">BOBCO</text></svg>`,
+sticker:`<svg viewBox="0 0 300 220"><g transform="rotate(-6 150 110)"><rect x="52" y="34" width="200" height="160" rx="22" fill="#000" opacity=".12" transform="translate(5 6)"/><rect x="52" y="34" width="200" height="160" rx="22" fill="#fff" stroke="#dfe6ec"/><image href="logo.png" x="72" y="46" width="160" height="127"/><path d="M216 194 L252 158 L252 194 Z" fill="#e6ecf1"/></g></svg>`,
+patch:`<svg viewBox="0 0 300 220"><circle cx="154" cy="116" r="92" fill="#000" opacity=".12"/><circle cx="150" cy="110" r="92" fill="#2e3e63"/><circle cx="150" cy="110" r="84" fill="#3A4D78" stroke="#7F9FB5" stroke-width="5" stroke-dasharray="2 3"/>${G}x="108" y="42" width="84" height="84"/><text x="150" y="152" text-anchor="middle" font-family="Audiowide" font-size="26" fill="#fff">BOBCO</text><text x="150" y="172" text-anchor="middle" font-family="Audiowide" font-size="11" letter-spacing="3" fill="#7F9FB5">GLOBAL</text></svg>`,
+medal:`<svg viewBox="0 0 300 220"><defs><pattern id="ly" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".08"/></pattern></defs><path d="M118 0 L150 90 L182 0 Z" fill="#3A4D78"/><path d="M134 0 L150 50 L166 0 Z" fill="#7F9FB5"/><circle cx="154" cy="146" r="62" fill="#000" opacity=".12"/><circle cx="150" cy="140" r="62" fill="#b9c6d2"/><circle cx="150" cy="140" r="62" fill="url(#ly)"/><circle cx="150" cy="140" r="50" fill="none" stroke="#8ea3b6" stroke-width="3"/>${G}x="116" y="104" width="68" height="68"/></svg>`,
+trophy:`<svg viewBox="0 0 300 220"><ellipse cx="150" cy="206" rx="70" ry="8" fill="#000" opacity=".12"/><rect x="100" y="178" width="100" height="26" rx="4" fill="#3A4D78"/><rect x="138" y="132" width="24" height="48" fill="#7F9FB5"/><path d="M96 40 h108 v30 q0 62 -54 66 q-54 -4 -54 -66 Z" fill="#7F9FB5"/><path d="M96 54 q-36 0 -30 30 q6 24 36 26" fill="none" stroke="#7F9FB5" stroke-width="8"/><path d="M204 54 q36 0 30 30 q-6 24 -36 26" fill="none" stroke="#7F9FB5" stroke-width="8"/><path d="M110 46 v24 q2 40 24 52" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5"/>${G}x="122" y="2" width="56" height="56"/><text x="150" y="196" text-anchor="middle" font-family="Audiowide" font-size="11" fill="#fff">CHAMPION</text></svg>`};
+const PRODUCTS=[
+['mug','Coffee mug','BG-MUG-001','A ceramic vessel for the delivery of morning alignment. Holds coffee, tea or resolve.','Office of the Founder, by request'],
+['coaster','Coaster','BG-CST-002','Protects surfaces from condensation and from the absence of branding.','Distributed at the Founder’s discretion'],
+['sticker','Sticker','BG-STK-003','A portable brand presence. Adheres to laptops, bumpers and most forms of commitment.','Handed out without warning'],
+['patch','Embroidered patch','BG-PCH-004','For jackets, bags and uniforms of organisations that do not yet exist.','Limited, presumably'],
+['medal','3D-printed medal','BG-MDL-005','Additively manufactured by SteveCo Medals, layer by layer, like trust. Awarded for race wins and the season podium.','Earned, not bought. <a href="#league">See the medals</a>'],
+['trophy','Perpetual trophy','BG-TRP-006','Two racing tires, one gold figure, and the words Beef Jerky World Champion. Current custodian: the reigning champion.','One of one. <a href="#league">See the trophy</a>']];
+const PHOTO={medal:['race-medals.jpg','3D-printed race-winner medals on league ribbons'],trophy:['trophy-close.jpg','The tire trophy reading Beef Jerky World Champion']};
+$('prods').innerHTML=PRODUCTS.map(([k,name,sku,d,av])=>`<article class="card prod">${PHOTO[k]?`<img class="ph" src="${PHOTO[k][0]}" alt="${PHOTO[k][1]}" style="object-position:${k==='trophy'?'50% 30%':'50% 60%'}">`:ART[k]}<h3>${name}</h3><p class="small" style="margin:0">${d}</p><dl><dt>Ref.</dt><dd>${sku}</dd><dt>Availability</dt><dd>${av}</dd></dl><button class="btn cart" type="button">Add to cart</button><p class="oos" role="status"></p></article>`).join('');
+{const OOS=['Demand has exceeded supply, which was zero.','Your interest has been logged with the Office of the Founder.','Restock expected upon completion of the further vision.','This item has been allocated to stakeholders.','Inventory is under strategic review.','Thank you. Your cart remains aspirational.'];let n=0;
+$('prods').addEventListener('click',e=>{const b=e.target.closest('.cart');if(!b||b.disabled)return;b.disabled=true;b.textContent='Adding…';setTimeout(()=>{b.textContent='Out of stock';b.nextElementSibling.textContent=OOS[n++%OOS.length]},450)});}
+
+/* style guide */
+const SW=[['Wordmark Navy','#3A4D78','Primary. Headlines, wordmark, hero bands.'],['Globe Slate','#7F9FB5','Primary. The globe, rules, decorative fields.'],['White','#FFFFFF','Primary ground. Leave plenty of it.'],
+['Navy Deep','#1F2A44','Support. Footers, ticker, night mode.'],['Slate Mist','#EEF2F6','Support. Alternate section grounds.'],['Jerky','#B4532A','Accent. Tags and the current leader only.']];
+const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const [r,g,b]=hex2(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+$('swatches').innerHTML=SW.map(([n,h,u])=>{const fg=lum(h)>.4?'#18213a':'#fff';return `<div class="sw"><div class="chip" style="background:${h};color:${fg};${h==='#FFFFFF'?'border-bottom:1px solid var(--line)':''}">${n}</div><div class="meta"><b>${h}</b><br>RGB ${hex2(h).join(', ')}<br><span class="muted">${u}</span><br><button data-hex="${h}">Copy hex</button></div></div>`}).join('');
+$('swatches').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;navigator.clipboard.writeText(b.dataset.hex).then(()=>b.textContent='Copied',()=>b.textContent=b.dataset.hex)});
+const PAIRS=[['Wordmark Navy on White','#3A4D78','#FFFFFF'],['White on Wordmark Navy','#FFFFFF','#3A4D78'],['Globe Slate on White','#7F9FB5','#FFFFFF'],['Globe Slate on Navy Deep','#7F9FB5','#1F2A44'],['Jerky on White','#B4532A','#FFFFFF'],['Wordmark Navy on Slate Mist','#3A4D78','#EEF2F6']];
+$('contrast').innerHTML='<thead><tr><th>Pairing</th><th>Sample</th><th class="n">Ratio</th><th>Use for</th></tr></thead><tbody>'+PAIRS.map(([n,f,b])=>{const r=ratio(f,b);return `<tr><td>${n}</td><td><span style="background:${b};color:${f};padding:4px 10px;border-radius:6px;border:1px solid var(--line);font-weight:600">BobCo</span></td><td class="n">${r.toFixed(1)}:1</td><td>${r>=4.5?'Any text':r>=3?'Large text and graphics':'Decoration only'}</td></tr>`}).join('')+'</tbody>';
+
+/* value loop */
+const loop=$('loop'),STEPS=['Ideate','Align','Leverage','Reflect','Re-ideate'];
+const drawLoop=()=>{const W=loop.clientWidth,H=loop.clientHeight,cx=W/2,cy=H/2,R=Math.min(W,H)/2-46;
+  let s=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7F9FB5"/></marker></defs>`;
+  const pts=STEPS.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/STEPS.length;return [cx+R*Math.cos(a),cy+R*Math.sin(a),a]});
+  pts.forEach(([,, a],i)=>{const a1=a+.32,a2=a+2*Math.PI/STEPS.length-.32;s+=`<path d="M${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a2)} ${cy+R*Math.sin(a2)}" fill="none" stroke="#7F9FB5" stroke-width="3" marker-end="url(#ar)"/>`});
+  s+=`<image href="globe.png" x="${cx-R*.42}" y="${cy-R*.42}" width="${R*.84}" height="${R*.84}" opacity=".9"/>`;
+  pts.forEach(([x,y],i)=>{const w=STEPS[i].length*9+30;s+=`<rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="18" fill="${i?'#3A4D78':'#B4532A'}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-family="IBM Plex Sans,sans-serif" font-weight="600" font-size="14">${STEPS[i]}</text>`});
+  loop.innerHTML=s+'</svg>'};
+const loopRO=new ResizeObserver(drawLoop);loopRO.observe(loop);
+
+/* routing */
+const VIEWS=['home','about','testimonials','what-we-do','league','products','style-guide'];
+const NAMES={'about':'About · BobCo Global','testimonials':'Testimonials · BobCo Global','home':'BobCo Global','what-we-do':'What we do · BobCo Global','league':'F1 league · BobCo Global','products':'Products · BobCo Global','style-guide':'Style guide · BobCo Global'};
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+  document.querySelectorAll('.links a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  document.title=NAMES[v];window.scrollTo(0,0);if(v==='home')drawLoop()}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
