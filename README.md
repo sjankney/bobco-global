@@ -18,4 +18,4 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 ## Settings in `index.html`
 
 - `EMBED`: `true` plays the YouTube videos on the page. `false` shows links instead.
-- `SHEET_URL`: the web app URL that saves testimonials. While it is empty, a new testimonial shows only on the visitor's own device.
+- `SHEET_URL`: the web app URL that saves testimonials for approval and returns the approved ones. While it is empty, a new testimonial shows only to the visitor who wrote it, until they leave the page.
