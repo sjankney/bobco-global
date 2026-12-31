@@ -747,7 +747,7 @@ const loopRO=new ResizeObserver(drawLoop);loopRO.observe(loop);
 
 /* routing */
 const VIEWS=['home','about','testimonials','what-we-do','league','products','style-guide'];
-const NAMES={'about':'About · BobCo Global','testimonials':'Testimonials · BobCo Global','home':'BobCo Global','what-we-do':'What we do · BobCo Global','league':'F1 league · BobCo Global','products':'Products · BobCo Global','style-guide':'Style guide · BobCo Global'};
+const NAMES={'about':'About · BobCo Global','testimonials':'Testimonials · BobCo Global','home':'BobCo Global','what-we-do':'What we do · BobCo Global','league':'F1 League · BobCo Global','products':'Products · BobCo Global','style-guide':'Style guide · BobCo Global'};
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
   document.querySelectorAll('.links a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
